@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shelfie — Media Tracker</title>
+    <!-- iPhone / PWA Home Screen polish -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Shelfie">
+    <meta id="theme-color-meta" name="theme-color" content="#FAF7F2">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAANqElEQVR42u2db4xcV3XAz7n3vvdmZmd2vF7XZm0njv/ECTZOAk1DgdgViA0otKJKoFQEVbQpEEWJoGqlSkhI7cf0S8UHI6hSCLIbQFGTtEoRxAYS24kV1YGExNSbsLuJ1/b+987Onzfvz7339MPbNXayO96EeTOzO+en9bf17Hv3/t455577di8+88BngGGWQvAQMCwHw3IwLAfDcjAsB8NyMCwHw3IwLAfDcjAMy8GwHAzLwbAcDMvBsBwMy8GwHAzLwbAcDMNyMCwHw3IwLAfDcjAsB8NyMCwHw3IwLAfDsBwMy8GwHAzLwbQC1YofgggAQNSKn5JAC/9aBQK2fOqIVrccKAQQWKOBCKVEFOnMGRIQGbPw4QQgUAgFC05SKuOIiAvSg7UaDLXUDwKUCgWStatSDhRC130AcIt9KERcLZs4uOL5bupMOYXignyINo7jagXIAKBwXSEdwCZZkjhBYE1soiiZJSdfEI7Tgkf58suIK2VdD1Qun14UUaldPGq/1rfnlq0fvTN/7Q4Uoj49YYI6CNHkO0EEIhQiu2kLCgFAiEIHfjA7E5Uuzrz0QuXN34bzF0kbmckI5RLZd3kBiIjC6kgHASrpFdcX9uzacMsH3XXrM/0bVCZHZKFF0YMQRX16cuLkzyZOPiOkav6oJnecxt8hRSG0Xxs4cMcNX7gfEGwUAoBQzuI9NHcEKfHD6ngxZREKgVIhSrImnL9YeeO3s6+cunj6V8H0pMxm37Eii1qYej3zB5vW731//75bC9ft8orrUUgiQ0aTbZkZi/colZTeuWefev2HDwvHSSNdN1+OJJv0vffmm7/2TyaskzEoBAAQUKo1Il6ZsCiZewQhHeG6CCK4ODX+3NHx40eC2SmVzaFUK0nYKAQZret+pn/jwP7BgY98PLN+I4G1UWTNgo6IrS9HgYiIrNfTN/zk99946kdOT6Hp9YdK46oBYOvH7gRAMgal/F1B38IxvDRhZLT2YwBy8r3b/+yegdsHx08cPf+L/4kr8ypXIGsamiG1X3EKxe2fuGvg9o9n+jaaqB775YXSA0UbFimXhzNCHfkD+wfHTxzVdR+lbG5ykV+8bU9zL5mMdgvFbZ/6C6HUQsxvL7g4kdaaOFCZbP+eP+zf94H6zGT13KhwvaWvEBEQtV/p33fr3i/9/aZbD6BEE/pJfYOI7b+vZLStdfO9c//3a3/ynHTc5sqRThNMiCSVdBaIKCQZE9VK2Y0DNz34jV2fu9eGAViLKK78RgHW2jDY9bl7b3rwG9mNA1GtRMagkB3hROMeT+fKQYRCxtVyfXoClaJWru5WroiUJg516G8bvHv3PfdZo62JL9mMQlgTW6N333PftsG7deibOETZqVqsriYYIpo41oH/lsexwwwRABDVSpsPfDL3nq2vfuchU/eF4wKAjSOZzb3vK/+4bvf7olrpUs30zhZQtDpiQzv6HEmOb1xqA6W19iNKap2r2olSxrXyut379t3/9Ze/+c9kDACgcvbd//Xizj1xbX4lZiyuii9VISSEAonN9ePdt2c6sAl2lWTmuihkSneLQgEg2djEERnTuHhEKaNaqbhz7/V/+bdnvvtNALjxb75a3Lk3qs0Jqa66lEQplZtF4QAQWZ08GHG1bOO4qc86SS+DQrV2w6jlchCRdNyRxw9X3nhdepmmFyVkbc+Wa52eQu/OGwpbtzv5ookDG0eIYrnZElLFfmnzhwdN3QeAzR8ejPxSIzOIiKxwXOVk4ur83Ohr5eGhuFapnT+LQgBiMD2hg3qzNpIQUYfh3i//Q997b9J1v5WVfhsiBwqRtCxVLt+4zfAucj0gXnz1l0AkMxmvr3/TB/9kYP8dSX/C6ni5kUUho3p5y8c+BQBRvYxCNpBPKEe52WBu6uzx/5x84dlwbtYEQVLnJtUGKidp5DcrReswIKOh5U2V9qQV6Xkq16OyudQ2FZHIhnOzo//16PiJowO3D24+cIe7rl/71WX9wIVtwgaPJlmrcvmoNHv2J4+PnzgSzE5JL4PKcQre5So0NxwiIkq1hgrSFSQXsjb5SjFEKcdxvLhWGX3yP8afO7rzs3+96db9sV9ZPn6IxgnLyRUmTx0ffux7yR6Nky8mdSKRSXu81shStoMgIjIoldNbjCvzp7/zL8avbT5wZ+zPv9PMTdY6ueKFYz8+c+igdFynt0jWNjkndkOfoxMVMUY4Lko1dPhbALD5wCcbxI/lYsaFYz8eOvwtlcmhEMmid83TLe+QkrWAKL3smUMHJ08dU9mV1sJkjcrmJ08dO3PooPSyyXZGlwxaN71gTIRCSMcdfuyRsDQr1Aq2qYiEcsPS7PBjj0jHxXTeqWE5OiV+CNcLZibHTzwt3SyRvZobVrrZ8RNPBzOTwvW6J2Z0oxyJHzKTHT9+JJibEsprFAmIhPKCuanx40dkJtttZnSjHEmmCGanxo8/LV2vQU+CiKTrjR9/OpidWlEOYjnWhB5WepnJF45FtXmUaulZJ0Kpotr85AvHpJe5agJiOdZS8FDB3Ex1bFQ67pLBI9kDqo6NBnMzQqkuDBvQvb8OidKGQXlkaPmtTkKhyiNDNgwAZXcOUhf/rixiXK0s/6sSCERxtdKFL4CxHIRC1M6fJdLLvWBMpGsXzjZxf5XlWFU3L1XjffBOftOR5UivJCVUqj4zEfvV9N5JYzlWqx1SOfXpydqFs8stWJhuDptIVpsw6OaSk+VoWFSwGSwHw3IwLAfDcjAsB8NyMCwHw3IwLAfDcjAMy8GwHAzLwbAcDMvBsBwMy8GwHAzLwbAcDMNyMCwHw3IwLAfDcjAsB8NyMCwHw3IwLAfDsBwMy8GwHAzLwbAcDMvBsBwMy8GwHAzLwbAcDMNyMCwHw3IwLAfDcjAsB8NyMCwHw3Iw3Yha+7d4+UFdv/9Bf839NJZjySFGFIiY8uF7SEBkzMKpwQQoJQoBAO/sOEjEhf9lLWm9cBJt8mmY+pHEiNiu423bI4eNIh34IARZm/bIOoXiwhQixtWKrtcAQHoZ4XhXVxMRhSSjdd0HAOllnULvQsBAjKtlE6d+uCQi6iBIe6A6Qg5EtDrecdcXrvnEp9M97RcRiFCI7KYtyZHjiBjMztTGx8ojQxdPvxTMTsLVQhdpHVfm89fu2PhH+3t33NAzcE2mf0MSdRBFfXrCBHUQIt38gkjW5rdus3HY4rMs2xA5yNrCdbsWzUjvbinxw+p4MfBTobevuPPGzbffEcxNTzz3s7Ej/01aL+cHETmF3u1/fs81g5/21m0AIGsN6Xjxmqm488ZFM1KdMwJEG4VkLawVORo9TCYMW1bNXf60WWMMEQA5PYXtf/r5jbftRylttMQTiYg2jnZ//itOT6+Jg9gvAyBc+X3aaGhVSZoUPWsirSCikFeZsHac9ouLyw0yOvJLXt8GICK7bPBApWK/gsvcDgLCmj6yWDVdC2u0WyhmN22xcdS55z0jIkrS8VtXp29LLW15ZNfyUhaFEEoBdHwbYK2cVZ7SWrfZH0okhIwr5fr0BEqH1nqbqM0QIYrYr/pTF4Rq/minYJyQJgomnv+5lC6RBfYjvXaR0U4mP/vy//oT54TjNn2o5Rdv29P84OF6lTeHnUJ+/fU3Exmypr3PV3JVQBbh9yuEiYjspYVxu2MGurl1peHTQ4cOAqWSItNaygqpXv/Bw+Hc7MD+Qa9vA7bbDiEkgLAmNGH4btZKREQkPU9ID8Baa9pcrSDE1eqFF3868sShuFaVjkfU/BYqPvPAZ9Kr9bRf9db192y9DhGBqF0FIFnj9W3Ib9m27sZ9hWt2mqhutV75MoSsFUpJN1sZGy6deaV6/s1wbqbxWj31sCGEPzXuT5yTXlZIlYYZKUaOJP85PQVd9+d+89KiGdSeuIFI1gJZp6ew4QMf2nHXX7n5gg78lUwwWaMyuahaee3Rf5v55cm4VgEUmDRGsX1xg0gox+kpUJLpVtFS9vJnDqVUKtchKz6y5sKzP6mOje659++ym7aYsN44fpC10sv5E+d/8+//Wh4ZcvK9Tr7YIUt0Ikp7Ny6FgnTJKNIhXwBOLl+fPF8efW3j+/9Yuh7Q8hsWREIq49de/fZDlTde94rrydqOupe06br2n9Wx29tXHhkaefKw9LINegNEJL3syJOHyyNDbm+fTdqp3UQ39oatjp1879SLz1fGhqWbWfopJJJupjI2PPXi806+twvNgK59hxSF1LVKaegVodwlCzoiK5RbGnpF1yrtXJiwHG2p51CI6rk3iczSNQcikK2eP9vNG29d/PY5YjQ/B2CXeVUHiXR4cbptK3CWo72ZJa6WFxqmywyOUA50MV0qB1krXa86NlodGxGO99aGwcJuZ8WfTGW3k+VYBWnFGj1x8pm37x6nvdvJcqyC4KGyPRMnf3Hu2ae8nj6UisgmIcTLry8Nnx554lDjRsiapyUd0g4OHog4++tTVoe592xx8r3ScUwQTJ06NnToYFyrSuV28/soqe3Krh4/4He7x9uEkC3Y7VwtKOhyrtg9fhmIhJP6bifLscrqj0u7xy3Y7WQ5Vl8I4dehebXCsBwMy8GwHAzLwbAcDMvBsBwMy8GwHAzDcjAsB8NyMCwHw3IwLAfDcjAsB8NyMCwHw3LwEDAsB8NyMCwHw3IwLAfDcjAsB8NyMGud/wf9BiPq/HELmwAAAABJRU5ErkJggg==">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Shelfie%20Media%20Tracker%22%2C%22short_name%22%3A%22Shelfie%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FAF7F2%22%2C%22theme_color%22%3A%22%23FAF7F2%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAANqElEQVR42u2db4xcV3XAz7n3vvdmZmd2vF7XZm0njv%2FECTZOAk1DgdgViA0otKJKoFQEVbQpEEWJoGqlSkhI7cf0S8UHI6hSCLIbQFGTtEoRxAYS24kV1YGExNSbsLuJ1%2Fb%2B987Onzfvz7339MPbNXayO96EeTOzO%2Ben9bf17Hv3%2Ft455577di8%2B88BngGGWQvAQMCwHw3IwLAfDcjAsB8NyMCwHw3IwLAfDcjAMy8GwHAzLwbAcDMvBsBwMy8GwHAzLwbAcDMNyMCwHw3IwLAfDcjAsB8NyMCwHw3IwLAfDsBwMy8GwHAzLwbQC1YofgggAQNSKn5JAC%2F9aBQK2fOqIVrccKAQQWKOBCKVEFOnMGRIQGbPw4QQgUAgFC05SKuOIiAvSg7UaDLXUDwKUCgWStatSDhRC130AcIt9KERcLZs4uOL5bupMOYXignyINo7jagXIAKBwXSEdwCZZkjhBYE1soiiZJSdfEI7Tgkf58suIK2VdD1Qun14UUaldPGq%2F1rfnlq0fvTN%2F7Q4Uoj49YYI6CNHkO0EEIhQiu2kLCgFAiEIHfjA7E5Uuzrz0QuXN34bzF0kbmckI5RLZd3kBiIjC6kgHASrpFdcX9uzacMsH3XXrM%2F0bVCZHZKFF0YMQRX16cuLkzyZOPiOkav6oJnecxt8hRSG0Xxs4cMcNX7gfEGwUAoBQzuI9NHcEKfHD6ngxZREKgVIhSrImnL9YeeO3s6%2Bcunj6V8H0pMxm37Eii1qYej3zB5vW731%2F%2F75bC9ft8orrUUgiQ0aTbZkZi%2FcolZTeuWefev2HDwvHSSNdN1%2BOJJv0vffmm7%2F2TyaskzEoBAAQUKo1Il6ZsCiZewQhHeG6CCK4ODX%2B3NHx40eC2SmVzaFUK0nYKAQZret%2Bpn%2FjwP7BgY98PLN%2BI4G1UWTNgo6IrS9HgYiIrNfTN%2Fzk99946kdOT6Hp9YdK46oBYOvH7gRAMgal%2FF1B38IxvDRhZLT2YwBy8r3b%2F%2ByegdsHx08cPf%2BL%2F4kr8ypXIGsamiG1X3EKxe2fuGvg9o9n%2BjaaqB775YXSA0UbFimXhzNCHfkD%2BwfHTxzVdR%2BlbG5ykV%2B8bU9zL5mMdgvFbZ%2F6C6HUQsxvL7g4kdaaOFCZbP%2BeP%2Bzf94H6zGT13KhwvaWvEBEQtV%2Fp33fr3i%2F9%2FaZbD6BEE%2FpJfYOI7b%2BvZLStdfO9c%2F%2F3a3%2FynHTc5sqRThNMiCSVdBaIKCQZE9VK2Y0DNz34jV2fu9eGAViLKK78RgHW2jDY9bl7b3rwG9mNA1GtRMagkB3hROMeT%2BfKQYRCxtVyfXoClaJWru5WroiUJg516G8bvHv3PfdZo62JL9mMQlgTW6N333PftsG7deibOETZqVqsriYYIpo41oH%2FlsexwwwRABDVSpsPfDL3nq2vfuchU%2FeF4wKAjSOZzb3vK%2F%2B4bvf7olrpUs30zhZQtDpiQzv6HEmOb1xqA6W19iNKap2r2olSxrXyut379t3%2F9Ze%2F%2Bc9kDACgcvbd%2F%2FXizj1xbX4lZiyuii9VISSEAonN9ePdt2c6sAl2lWTmuihkSneLQgEg2djEERnTuHhEKaNaqbhz7%2FV%2F%2BbdnvvtNALjxb75a3Lk3qs0Jqa66lEQplZtF4QAQWZ08GHG1bOO4qc86SS%2BDQrV2w6jlchCRdNyRxw9X3nhdepmmFyVkbc%2BWa52eQu%2FOGwpbtzv5ookDG0eIYrnZElLFfmnzhwdN3QeAzR8ejPxSIzOIiKxwXOVk4ur83Ohr5eGhuFapnT%2BLQgBiMD2hg3qzNpIQUYfh3i%2F%2FQ997b9J1v5WVfhsiBwqRtCxVLt%2B4zfAucj0gXnz1l0AkMxmvr3%2FTB%2F9kYP8dSX%2FC6ni5kUUho3p5y8c%2BBQBRvYxCNpBPKEe52WBu6uzx%2F5x84dlwbtYEQVLnJtUGKidp5DcrReswIKOh5U2V9qQV6Xkq16OyudQ2FZHIhnOzo%2F%2F16PiJowO3D24%2BcIe7rl%2F71WX9wIVtwgaPJlmrcvmoNHv2J4%2BPnzgSzE5JL4PKcQre5So0NxwiIkq1hgrSFSQXsjb5SjFEKcdxvLhWGX3yP8afO7rzs3%2B96db9sV9ZPn6IxgnLyRUmTx0ffux7yR6Nky8mdSKRSXu81shStoMgIjIoldNbjCvzp7%2FzL8avbT5wZ%2BzPv9PMTdY6ueKFYz8%2Bc%2BigdFynt0jWNjkndkOfoxMVMUY4Lko1dPhbALD5wCcbxI%2FlYsaFYz8eOvwtlcmhEMmid83TLe%2BQkrWAKL3smUMHJ08dU9mV1sJkjcrmJ08dO3PooPSyyXZGlwxaN71gTIRCSMcdfuyRsDQr1Aq2qYiEcsPS7PBjj0jHxXTeqWE5OiV%2BCNcLZibHTzwt3SyRvZobVrrZ8RNPBzOTwvW6J2Z0oxyJHzKTHT9%2BJJibEsprFAmIhPKCuanx40dkJtttZnSjHEmmCGanxo8%2FLV2vQU%2BCiKTrjR9%2FOpidWlEOYjnWhB5WepnJF45FtXmUaulZJ0Kpotr85AvHpJe5agJiOdZS8FDB3Ex1bFQ67pLBI9kDqo6NBnMzQqkuDBvQvb8OidKGQXlkaPmtTkKhyiNDNgwAZXcOUhf%2FrixiXK0s%2F6sSCERxtdKFL4CxHIRC1M6fJdLLvWBMpGsXzjZxf5XlWFU3L1XjffBOftOR5UivJCVUqj4zEfvV9N5JYzlWqx1SOfXpydqFs8stWJhuDptIVpsw6OaSk%2BVoWFSwGSwHw3IwLAfDcjAsB8NyMCwHw3IwLAfDcjAMy8GwHAzLwbAcDMvBsBwMy8GwHAzLwbAcDMNyMCwHw3IwLAfDcjAsB8NyMCwHw3IwLAfDsBwMy8GwHAzLwbAcDMvBsBwMy8GwHAzLwbAcDMNyMCwHw3IwLAfDcjAsB8NyMCwHw3Iw3Yha%2B7d4%2BUFdv%2F9Bf839NJZjySFGFIiY8uF7SEBkzMKpwQQoJQoBAO%2FsOEjEhf9lLWm9cBJt8mmY%2BpHEiNiu423bI4eNIh34IARZm%2FbIOoXiwhQixtWKrtcAQHoZ4XhXVxMRhSSjdd0HAOllnULvQsBAjKtlE6d%2BuCQi6iBIe6A6Qg5EtDrecdcXrvnEp9M97RcRiFCI7KYtyZHjiBjMztTGx8ojQxdPvxTMTsLVQhdpHVfm89fu2PhH%2B3t33NAzcE2mf0MSdRBFfXrCBHUQIt38gkjW5rdus3HY4rMs2xA5yNrCdbsWzUjvbinxw%2Bp4MfBTobevuPPGzbffEcxNTzz3s7Ej%2F01aL%2BcHETmF3u1%2Ffs81g5%2F21m0AIGsN6Xjxmqm488ZFM1KdMwJEG4VkLawVORo9TCYMW1bNXf60WWMMEQA5PYXtf%2Fr5jbftRylttMQTiYg2jnZ%2F%2FitOT6%2BJg9gvAyBc%2BX3aaGhVSZoUPWsirSCikFeZsHac9ouLyw0yOvJLXt8GICK7bPBApWK%2FgsvcDgLCmj6yWDVdC2u0WyhmN22xcdS55z0jIkrS8VtXp29LLW15ZNfyUhaFEEoBdHwbYK2cVZ7SWrfZH0okhIwr5fr0BEqH1nqbqM0QIYrYr%2FpTF4Rq%2FminYJyQJgomnv%2B5lC6RBfYjvXaR0U4mP%2Fvy%2F%2FoT54TjNn2o5Rdv29P84OF6lTeHnUJ%2B%2FfU3Exmypr3PV3JVQBbh9yuEiYjspYVxu2MGurl1peHTQ4cOAqWSItNaygqpXv%2FBw%2BHc7MD%2BQa9vA7bbDiEkgLAmNGH4btZKREQkPU9ID8Baa9pcrSDE1eqFF3868sShuFaVjkfU%2FBYqPvPAZ9Kr9bRf9db192y9DhGBqF0FIFnj9W3Ib9m27sZ9hWt2mqhutV75MoSsFUpJN1sZGy6deaV6%2Fs1wbqbxWj31sCGEPzXuT5yTXlZIlYYZKUaOJP85PQVd9%2Bd%2B89KiGdSeuIFI1gJZp6ew4QMf2nHXX7n5gg78lUwwWaMyuahaee3Rf5v55cm4VgEUmDRGsX1xg0gox%2BkpUJLpVtFS9vJnDqVUKtchKz6y5sKzP6mOje659%2B%2Bym7aYsN44fpC10sv5E%2Bd%2F8%2B%2F%2FWh4ZcvK9Tr7YIUt0Ikp7Ny6FgnTJKNIhXwBOLl%2BfPF8efW3j%2B%2F9Yuh7Q8hsWREIq49de%2FfZDlTde94rrydqOupe06br2n9Wx29tXHhkaefKw9LINegNEJL3syJOHyyNDbm%2BfTdqp3UQ39oatjp1879SLz1fGhqWbWfopJJJupjI2PPXi806%2BtwvNgK59hxSF1LVKaegVodwlCzoiK5RbGnpF1yrtXJiwHG2p51CI6rk3iczSNQcikK2eP9vNG29d%2FPY5YjQ%2FB2CXeVUHiXR4cbptK3CWo72ZJa6WFxqmywyOUA50MV0qB1krXa86NlodGxGO99aGwcJuZ8WfTGW3k%2BVYBWnFGj1x8pm37x6nvdvJcqyC4KGyPRMnf3Hu2ae8nj6UisgmIcTLry8Nnx554lDjRsiapyUd0g4OHog4%2B%2BtTVoe592xx8r3ScUwQTJ06NnToYFyrSuV28%2Fsoqe3Krh4%2F4He7x9uEkC3Y7VwtKOhyrtg9fhmIhJP6bifLscrqj0u7xy3Y7WQ5Vl8I4dehebXCsBwMy8GwHAzLwbAcDMvBsBwMy8GwHAzDcjAsB8NyMCwHw3IwLAfDcjAsB8NyMCwHw3LwEDAsB8NyMCwHw3IwLAfDcjAsB8NyMGud%2Fwf9BiPq%2FHELmwAAAABJRU5ErkJggg%3D%3D%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('shelfie_theme_v1');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                    var meta = document.getElementById('theme-color-meta');
+                    if (meta) meta.setAttribute('content', '#1C1815');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <!-- Precompiled Offline Tailwind CSS (Zero External Dependencies) -->
+    <style id="shelfie-tailwind">
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */@layer properties;@layer theme,base,components,utilities;@layer theme{:root,:host{--font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;--font-serif: "New York", "Iowan Old Style", Georgia, "Lora", serif;--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-red-50: oklch(97.1% .013 17.38);--color-red-100: oklch(93.6% .032 17.717);--color-red-600: oklch(57.7% .245 27.325);--color-red-700: oklch(50.5% .213 27.518);--color-black: #000;--color-white: #fff;--spacing: .25rem;--container-xs: 20rem;--container-sm: 24rem;--container-lg: 32rem;--text-xs: .75rem;--text-xs--line-height: calc(1 / .75);--text-sm: .875rem;--text-sm--line-height: calc(1.25 / .875);--text-base: 1rem;--text-base--line-height: 1.5 ;--text-lg: 1.125rem;--text-lg--line-height: calc(1.75 / 1.125);--text-xl: 1.25rem;--text-xl--line-height: calc(1.75 / 1.25);--font-weight-normal: 400;--font-weight-medium: 500;--font-weight-semibold: 600;--font-weight-bold: 700;--tracking-tight: -.025em;--tracking-wider: .05em;--leading-tight: 1.25;--leading-snug: 1.375;--leading-relaxed: 1.625;--radius-lg: .5rem;--radius-xl: .75rem;--radius-2xl: 1rem;--radius-3xl: 1.5rem;--ease-out: cubic-bezier(0, 0, .2, 1);--blur-md: 12px;--default-transition-duration: .15s;--default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);--default-font-family: var(--font-sans);--default-mono-font-family: var(--font-mono);--color-paper: #FAF7F2;--color-cream: #F3EEE4;--color-espresso: #2C2621;--color-ink: #574E46;--color-muted: #8A8077;--color-terracotta: #C06C54;--color-terracotta-dark: #A45741;--color-terracotta-light: #F4E4DF;--color-sage: #5E7A68;--color-sage-dark: #486051;--color-sage-light: #E3ECE6}}@layer base{*,:after,:before,::backdrop,::file-selector-button{box-sizing:border-box;margin:0;padding:0;border:0 solid}html,:host{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;font-family:var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings, normal);font-variation-settings:var(--default-font-variation-settings, normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings, normal);font-variation-settings:var(--default-mono-font-variation-settings, normal);font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea,::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;border-radius:0;background-color:transparent;opacity:1}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not (-webkit-appearance: -apple-pay-button)) or (contain-intrinsic-size: 1px){::placeholder{color:currentcolor;@supports (color: color-mix(in lab,red,red)){color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]),::file-selector-button{appearance:button}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer utilities{.pointer-events-auto{pointer-events:auto}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-y-0{inset-block:0px}.top-0{top:0}.top-1\/2{top:50%}.top-4{top:calc(var(--spacing) * 4)}.right-0{right:0}.right-2\.5{right:calc(var(--spacing) * 2.5)}.right-3{right:calc(var(--spacing) * 3)}.right-3\.5{right:calc(var(--spacing) * 3.5)}.right-4{right:calc(var(--spacing) * 4)}.right-5{right:calc(var(--spacing) * 5)}.bottom-0{bottom:0}.bottom-24{bottom:calc(var(--spacing) * 24)}.left-0{left:0}.left-1{left:var(--spacing)}.left-1\/2{left:50%}.left-3\.5{left:calc(var(--spacing) * 3.5)}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.container{width:100%;@media(width>=40rem){max-width:40rem}@media(width>=48rem){max-width:48rem}@media(width>=64rem){max-width:64rem}@media(width>=80rem){max-width:80rem}@media(width>=96rem){max-width:96rem}}.mx-auto{margin-inline:auto}.-mt-1{margin-top:calc(var(--spacing) * -1)}.mt-0\.5{margin-top:calc(var(--spacing) * .5)}.mt-1{margin-top:var(--spacing)}.mt-1\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-2\.5{margin-top:calc(var(--spacing) * 2.5)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-3\.5{margin-top:calc(var(--spacing) * 3.5)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-8{margin-top:calc(var(--spacing) * 8)}.-mr-1\.5{margin-right:calc(var(--spacing) * -1.5)}.mb-0\.5{margin-bottom:calc(var(--spacing) * .5)}.mb-1\.5{margin-bottom:calc(var(--spacing) * 1.5)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-3{margin-bottom:calc(var(--spacing) * 3)}.mb-3\.5{margin-bottom:calc(var(--spacing) * 3.5)}.ml-auto{margin-left:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-flex{display:inline-flex}.h-2{height:calc(var(--spacing) * 2)}.h-2\.5{height:calc(var(--spacing) * 2.5)}.h-3{height:calc(var(--spacing) * 3)}.h-3\.5{height:calc(var(--spacing) * 3.5)}.h-4{height:calc(var(--spacing) * 4)}.h-5{height:calc(var(--spacing) * 5)}.h-6{height:calc(var(--spacing) * 6)}.h-7{height:calc(var(--spacing) * 7)}.h-8{height:calc(var(--spacing) * 8)}.h-9{height:calc(var(--spacing) * 9)}.h-12{height:calc(var(--spacing) * 12)}.h-14{height:calc(var(--spacing) * 14)}.h-\[2px\]{height:2px}.h-\[68px\]{height:68px}.h-full{height:100%}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-2\/3{width:calc(2 / 3 * 100%)}.w-3{width:calc(var(--spacing) * 3)}.w-3\.5{width:calc(var(--spacing) * 3.5)}.w-4{width:calc(var(--spacing) * 4)}.w-5{width:calc(var(--spacing) * 5)}.w-6{width:calc(var(--spacing) * 6)}.w-7{width:calc(var(--spacing) * 7)}.w-8{width:calc(var(--spacing) * 8)}.w-9{width:calc(var(--spacing) * 9)}.w-12{width:calc(var(--spacing) * 12)}.w-14{width:calc(var(--spacing) * 14)}.w-\[2px\]{width:2px}.w-\[90\%\]{width:90%}.w-full{width:100%}.max-w-\[240px\]{max-width:240px}.max-w-lg{max-width:var(--container-lg)}.max-w-sm{max-width:var(--container-sm)}.max-w-xs{max-width:var(--container-xs)}.min-w-0{min-width:0px}.flex-1{flex:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x: -50% ;translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-1\/2{--tw-translate-y: -50% ;translate:var(--tw-translate-x) var(--tw-translate-y)}.translate-y-\[-8px\]{--tw-translate-y: -8px;translate:var(--tw-translate-x) var(--tw-translate-y)}.scale-110{--tw-scale-x: 110%;--tw-scale-y: 110%;--tw-scale-z: 110%;scale:var(--tw-scale-x) var(--tw-scale-y)}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.resize-none{resize:none}.appearance-none{appearance:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:var(--spacing)}.gap-1\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-2\.5{gap:calc(var(--spacing) * 2.5)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-3\.5{gap:calc(var(--spacing) * 3.5)}:where(.space-y-2\.5>:not(:last-child)){--tw-space-y-reverse: 0;margin-block-start:calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-3\.5>:not(:last-child)){--tw-space-y-reverse: 0;margin-block-start:calc(calc(var(--spacing) * 3.5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 3.5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-4>:not(:last-child)){--tw-space-y-reverse: 0;margin-block-start:calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)))}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-3xl{border-radius:var(--radius-3xl)}.rounded-full{border-radius:calc(infinity * 1px)}.rounded-lg{border-radius:var(--radius-lg)}.rounded-xl{border-radius:var(--radius-xl)}.rounded-t-3xl{border-top-left-radius:var(--radius-3xl);border-top-right-radius:var(--radius-3xl)}.border{border-style:var(--tw-border-style);border-width:1px}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-dashed{--tw-border-style: dashed;border-style:dashed}.border-espresso\/5{border-color:color-mix(in srgb,#2C2621 5%,transparent);@supports (color: color-mix(in lab,red,red)){border-color:color-mix(in oklab,var(--color-espresso) 5%,transparent)}}.border-espresso\/10{border-color:color-mix(in srgb,#2C2621 10%,transparent);@supports (color: color-mix(in lab,red,red)){border-color:color-mix(in oklab,var(--color-espresso) 10%,transparent)}}.border-espresso\/15{border-color:color-mix(in srgb,#2C2621 15%,transparent);@supports (color: color-mix(in lab,red,red)){border-color:color-mix(in oklab,var(--color-espresso) 15%,transparent)}}.border-white{border-color:var(--color-white)}.bg-black\/15{background-color:color-mix(in srgb,#000 15%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-black) 15%,transparent)}}.bg-cream{background-color:var(--color-cream)}.bg-cream\/50{background-color:color-mix(in srgb,#F3EEE4 50%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-cream) 50%,transparent)}}.bg-cream\/70{background-color:color-mix(in srgb,#F3EEE4 70%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-cream) 70%,transparent)}}.bg-espresso{background-color:var(--color-espresso)}.bg-espresso\/40{background-color:color-mix(in srgb,#2C2621 40%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-espresso) 40%,transparent)}}.bg-espresso\/45{background-color:color-mix(in srgb,#2C2621 45%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-espresso) 45%,transparent)}}.bg-paper{background-color:var(--color-paper)}.bg-paper\/70{background-color:color-mix(in srgb,#FAF7F2 70%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-paper) 70%,transparent)}}.bg-paper\/90{background-color:color-mix(in srgb,#FAF7F2 90%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-paper) 90%,transparent)}}.bg-red-50{background-color:var(--color-red-50)}.bg-red-600{background-color:var(--color-red-600)}.bg-sage{background-color:var(--color-sage)}.bg-sage-light{background-color:var(--color-sage-light)}.bg-sage-light\/80{background-color:color-mix(in srgb,#E3ECE6 80%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-sage-light) 80%,transparent)}}.bg-terracotta{background-color:var(--color-terracotta)}.bg-terracotta-light{background-color:var(--color-terracotta-light)}.bg-terracotta-light\/40{background-color:color-mix(in srgb,#F4E4DF 40%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-terracotta-light) 40%,transparent)}}.bg-terracotta-light\/70{background-color:color-mix(in srgb,#F4E4DF 70%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-terracotta-light) 70%,transparent)}}.bg-white{background-color:var(--color-white)}.bg-white\/30{background-color:color-mix(in srgb,#fff 30%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-white) 30%,transparent)}}.bg-white\/60{background-color:color-mix(in srgb,#fff 60%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-white) 60%,transparent)}}.bg-white\/80{background-color:color-mix(in srgb,#fff 80%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-white) 80%,transparent)}}.bg-white\/90{background-color:color-mix(in srgb,#fff 90%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-white) 90%,transparent)}}.bg-white\/95{background-color:color-mix(in srgb,#fff 95%,transparent);@supports (color: color-mix(in lab,red,red)){background-color:color-mix(in oklab,var(--color-white) 95%,transparent)}}.p-0\.5{padding:calc(var(--spacing) * .5)}.p-1{padding:var(--spacing)}.p-1\.5{padding:calc(var(--spacing) * 1.5)}.p-2\.5{padding:calc(var(--spacing) * 2.5)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.px-1{padding-inline:var(--spacing)}.px-1\.5{padding-inline:calc(var(--spacing) * 1.5)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-3\.5{padding-inline:calc(var(--spacing) * 3.5)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-0\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\.5{padding-block:calc(var(--spacing) * 2.5)}.py-3{padding-block:calc(var(--spacing) * 3)}.py-3\.5{padding-block:calc(var(--spacing) * 3.5)}.py-14{padding-block:calc(var(--spacing) * 14)}.pt-1{padding-top:var(--spacing)}.pt-2{padding-top:calc(var(--spacing) * 2)}.pt-3{padding-top:calc(var(--spacing) * 3)}.pt-4{padding-top:calc(var(--spacing) * 4)}.pr-9{padding-right:calc(var(--spacing) * 9)}.pr-10{padding-right:calc(var(--spacing) * 10)}.pr-16{padding-right:calc(var(--spacing) * 16)}.pb-3{padding-bottom:calc(var(--spacing) * 3)}.pb-3\.5{padding-bottom:calc(var(--spacing) * 3.5)}.pb-4{padding-bottom:calc(var(--spacing) * 4)}.pb-28{padding-bottom:calc(var(--spacing) * 28)}.pl-3\.5{padding-left:calc(var(--spacing) * 3.5)}.pl-9{padding-left:calc(var(--spacing) * 9)}.text-center{text-align:center}.font-sans{font-family:var(--font-sans)}.font-serif{font-family:var(--font-serif)}.text-base{font-size:var(--text-base);line-height:var(--tw-leading, var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading, var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading, var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading, var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading, var(--text-xs--line-height))}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.leading-none{--tw-leading: 1;line-height:1}.leading-relaxed{--tw-leading: var(--leading-relaxed);line-height:var(--leading-relaxed)}.leading-snug{--tw-leading: var(--leading-snug);line-height:var(--leading-snug)}.leading-tight{--tw-leading: var(--leading-tight);line-height:var(--leading-tight)}.font-bold{--tw-font-weight: var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-medium{--tw-font-weight: var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-normal{--tw-font-weight: var(--font-weight-normal);font-weight:var(--font-weight-normal)}.font-semibold{--tw-font-weight: var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking: var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-wider{--tw-tracking: var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-espresso{color:var(--color-espresso)}.text-ink{color:var(--color-ink)}.text-ink\/85{color:color-mix(in srgb,#574E46 85%,transparent);@supports (color: color-mix(in lab,red,red)){color:color-mix(in oklab,var(--color-ink) 85%,transparent)}}.text-muted{color:var(--color-muted)}.text-paper{color:var(--color-paper)}.text-red-600{color:var(--color-red-600)}.text-red-700{color:var(--color-red-700)}.text-sage{color:var(--color-sage)}.text-terracotta{color:var(--color-terracotta)}.text-white{color:var(--color-white)}.text-white\/90{color:color-mix(in srgb,#fff 90%,transparent);@supports (color: color-mix(in lab,red,red)){color:color-mix(in oklab,var(--color-white) 90%,transparent)}}.uppercase{text-transform:uppercase}.italic{font-style:italic}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0%}.opacity-60{opacity:60%}.shadow-2xl{--tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / .25));box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-card{--tw-shadow: 0 2px 12px -1px var(--tw-shadow-color, rgba(44, 38, 33, .05)), 0 0 0 1px var(--tw-shadow-color, rgba(44, 38, 33, .04));box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-lg{--tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / .1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / .1));box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-nav{--tw-shadow: 0 -4px 20px var(--tw-shadow-color, rgba(44, 38, 33, .06));box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.shadow-sm{--tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / .1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / .1));box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.ring-2{--tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.ring-espresso{--tw-ring-color: var(--color-espresso)}.ring-transparent{--tw-ring-color: transparent}.backdrop-blur-\[2px\]{--tw-backdrop-blur: blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, )}.backdrop-blur-md{--tw-backdrop-blur: blur(var(--blur-md));-webkit-backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );backdrop-filter:var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, )}.transition-all{transition-property:all;transition-timing-function:var(--tw-ease, var(--default-transition-timing-function));transition-duration:var(--tw-duration, var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease, var(--default-transition-timing-function));transition-duration:var(--tw-duration, var(--default-transition-duration))}.duration-300{--tw-duration: .3s;transition-duration:.3s}.ease-out{--tw-ease: var(--ease-out);transition-timing-function:var(--ease-out)}.selection\:bg-terracotta-light ::selection{background-color:var(--color-terracotta-light)}.selection\:bg-terracotta-light::selection{background-color:var(--color-terracotta-light)}.selection\:text-espresso ::selection{color:var(--color-espresso)}.selection\:text-espresso::selection{color:var(--color-espresso)}.placeholder\:text-muted\/60::placeholder{color:color-mix(in srgb,#8A8077 60%,transparent);@supports (color: color-mix(in lab,red,red)){color:color-mix(in oklab,var(--color-muted) 60%,transparent)}}.placeholder\:text-muted\/70::placeholder{color:color-mix(in srgb,#8A8077 70%,transparent);@supports (color: color-mix(in lab,red,red)){color:color-mix(in oklab,var(--color-muted) 70%,transparent)}}@media(hover:hover){.hover\:scale-105:hover{--tw-scale-x: 105%;--tw-scale-y: 105%;--tw-scale-z: 105%;scale:var(--tw-scale-x) var(--tw-scale-y)}.hover\:bg-cream:hover{background-color:var(--color-cream)}.hover\:bg-espresso\/10:hover{background-color:color-mix(in srgb,#2C2621 10%,transparent)}@supports (color: color-mix(in lab,red,red)){.hover\:bg-espresso\/10:hover{background-color:color-mix(in oklab,var(--color-espresso) 10%,transparent)}}.hover\:bg-espresso\/90:hover{background-color:color-mix(in srgb,#2C2621 90%,transparent)}@supports (color: color-mix(in lab,red,red)){.hover\:bg-espresso\/90:hover{background-color:color-mix(in oklab,var(--color-espresso) 90%,transparent)}}.hover\:bg-red-100:hover{background-color:var(--color-red-100)}.hover\:bg-red-700:hover{background-color:var(--color-red-700)}.hover\:bg-terracotta-dark:hover{background-color:var(--color-terracotta-dark)}.hover\:bg-terracotta-light\/70:hover{background-color:color-mix(in srgb,#F4E4DF 70%,transparent)}@supports (color: color-mix(in lab,red,red)){.hover\:bg-terracotta-light\/70:hover{background-color:color-mix(in oklab,var(--color-terracotta-light) 70%,transparent)}}.hover\:text-espresso:hover{color:var(--color-espresso)}.hover\:text-sage-dark:hover{color:var(--color-sage-dark)}}.focus\:border-terracotta:focus{border-color:var(--color-terracotta)}.focus\:ring-2:focus{--tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.focus\:ring-terracotta\/40:focus{--tw-ring-color: color-mix(in srgb, #C06C54 40%, transparent);@supports (color: color-mix(in lab,red,red)){--tw-ring-color: color-mix(in oklab, var(--color-terracotta) 40%, transparent)}}.focus\:outline-none:focus{--tw-outline-style: none;outline-style:none}.active\:scale-95:active{--tw-scale-x: 95%;--tw-scale-y: 95%;--tw-scale-z: 95%;scale:var(--tw-scale-x) var(--tw-scale-y)}.active\:scale-\[0\.98\]:active{scale:.98}@media(width>=40rem){.sm\:right-\[max\(1\.25rem\,calc\(50\%-15rem\)\)\]{right:max(1.25rem,calc(50% - 15rem))}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:var(--radius-3xl)}}}@property --tw-translate-x{syntax: "*"; inherits: false; initial-value: 0;}@property --tw-translate-y{syntax: "*"; inherits: false; initial-value: 0;}@property --tw-translate-z{syntax: "*"; inherits: false; initial-value: 0;}@property --tw-scale-x{syntax: "*"; inherits: false; initial-value: 1;}@property --tw-scale-y{syntax: "*"; inherits: false; initial-value: 1;}@property --tw-scale-z{syntax: "*"; inherits: false; initial-value: 1;}@property --tw-rotate-x{syntax: "*"; inherits: false;}@property --tw-rotate-y{syntax: "*"; inherits: false;}@property --tw-rotate-z{syntax: "*"; inherits: false;}@property --tw-skew-x{syntax: "*"; inherits: false;}@property --tw-skew-y{syntax: "*"; inherits: false;}@property --tw-space-y-reverse{syntax: "*"; inherits: false; initial-value: 0;}@property --tw-border-style{syntax: "*"; inherits: false; initial-value: solid;}@property --tw-leading{syntax: "*"; inherits: false;}@property --tw-font-weight{syntax: "*"; inherits: false;}@property --tw-tracking{syntax: "*"; inherits: false;}@property --tw-shadow{syntax: "*"; inherits: false; initial-value: 0 0 #0000;}@property --tw-shadow-color{syntax: "*"; inherits: false;}@property --tw-shadow-alpha{syntax: "<percentage>"; inherits: false; initial-value: 100%;}@property --tw-inset-shadow{syntax: "*"; inherits: false; initial-value: 0 0 #0000;}@property --tw-inset-shadow-color{syntax: "*"; inherits: false;}@property --tw-inset-shadow-alpha{syntax: "<percentage>"; inherits: false; initial-value: 100%;}@property --tw-ring-color{syntax: "*"; inherits: false;}@property --tw-ring-shadow{syntax: "*"; inherits: false; initial-value: 0 0 #0000;}@property --tw-inset-ring-color{syntax: "*"; inherits: false;}@property --tw-inset-ring-shadow{syntax: "*"; inherits: false; initial-value: 0 0 #0000;}@property --tw-ring-inset{syntax: "*"; inherits: false;}@property --tw-ring-offset-width{syntax: "<length>"; inherits: false; initial-value: 0px;}@property --tw-ring-offset-color{syntax: "*"; inherits: false; initial-value: #fff;}@property --tw-ring-offset-shadow{syntax: "*"; inherits: false; initial-value: 0 0 #0000;}@property --tw-backdrop-blur{syntax: "*"; inherits: false;}@property --tw-backdrop-brightness{syntax: "*"; inherits: false;}@property --tw-backdrop-contrast{syntax: "*"; inherits: false;}@property --tw-backdrop-grayscale{syntax: "*"; inherits: false;}@property --tw-backdrop-hue-rotate{syntax: "*"; inherits: false;}@property --tw-backdrop-invert{syntax: "*"; inherits: false;}@property --tw-backdrop-opacity{syntax: "*"; inherits: false;}@property --tw-backdrop-saturate{syntax: "*"; inherits: false;}@property --tw-backdrop-sepia{syntax: "*"; inherits: false;}@property --tw-duration{syntax: "*"; inherits: false;}@property --tw-ease{syntax: "*"; inherits: false;}@layer properties{@supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x: 0;--tw-translate-y: 0;--tw-translate-z: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-scale-z: 1;--tw-rotate-x: initial;--tw-rotate-y: initial;--tw-rotate-z: initial;--tw-skew-x: initial;--tw-skew-y: initial;--tw-space-y-reverse: 0;--tw-border-style: solid;--tw-leading: initial;--tw-font-weight: initial;--tw-tracking: initial;--tw-shadow: 0 0 #0000;--tw-shadow-color: initial;--tw-shadow-alpha: 100%;--tw-inset-shadow: 0 0 #0000;--tw-inset-shadow-color: initial;--tw-inset-shadow-alpha: 100%;--tw-ring-color: initial;--tw-ring-shadow: 0 0 #0000;--tw-inset-ring-color: initial;--tw-inset-ring-shadow: 0 0 #0000;--tw-ring-inset: initial;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-offset-shadow: 0 0 #0000;--tw-backdrop-blur: initial;--tw-backdrop-brightness: initial;--tw-backdrop-contrast: initial;--tw-backdrop-grayscale: initial;--tw-backdrop-hue-rotate: initial;--tw-backdrop-invert: initial;--tw-backdrop-opacity: initial;--tw-backdrop-saturate: initial;--tw-backdrop-sepia: initial;--tw-duration: initial;--tw-ease: initial}}}
+    </style>
+    <style>
+        /* Custom scrollbar hiding for clean mobile look */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Smooth tap highlight removal on mobile */
+        * { -webkit-tap-highlight-color: transparent; }
+        button, [role="button"] { cursor: pointer; }
+
+        /* Modal slide-up animation */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0.6; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+        /* Safe area padding for notched phones & Dynamic Island */
+        .pt-safe {
+            padding-top: max(1rem, env(safe-area-inset-top));
+        }
+        .pb-safe {
+            padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+
+        /* Prevent iOS Safari auto-zoom on form controls without disabling pinch-zoom */
+        @media (max-width: 640px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        /* Subtle paper surface */
+        body {
+            background-color: var(--color-paper, #FAF7F2);
+            color: var(--color-espresso, #2C2621);
+        }
+
+        /* Warm cozy dark mode */
+        html.dark {
+            color-scheme: dark;
+            --color-paper: #1C1815;
+            --color-cream: #2B2520;
+            --color-espresso: #F5EFE6;
+            --color-ink: #D8CFC4;
+            --color-muted: #9E9489;
+            --color-terracotta: #D6826A;
+            --color-terracotta-dark: #C06C54;
+            --color-terracotta-light: #3B2721;
+            --color-sage: #7BA087;
+            --color-sage-dark: #63876F;
+            --color-sage-light: #233228;
+            --shadow-card: 0 2px 12px -1px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(245, 239, 230, 0.08);
+            --shadow-nav: 0 -4px 20px rgba(0, 0, 0, 0.45);
+        }
+        html.dark .bg-white { background-color: #25201C; }
+        html.dark .bg-white\/95 { background-color: rgba(37, 32, 28, 0.95); }
+        html.dark .bg-white\/90 { background-color: rgba(37, 32, 28, 0.90); }
+        html.dark .bg-white\/80 { background-color: rgba(37, 32, 28, 0.85); }
+        html.dark .bg-white\/60 { background-color: rgba(37, 32, 28, 0.65); }
+        html.dark .bg-red-50 { background-color: rgba(185, 28, 28, 0.18); }
+        html.dark .text-red-700, html.dark .text-red-600 { color: #F87171; }
+        html.dark .hover\:bg-red-100:hover { background-color: rgba(185, 28, 28, 0.28); }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-terracotta-light selection:text-espresso">
+
+    <!-- App Container centered nicely for both mobile and larger viewports -->
+    <div class="w-full max-w-lg mx-auto flex-1 flex flex-col relative min-h-screen bg-paper">
+
+        <!-- Sticky Top Header -->
+        <header class="sticky top-0 z-20 bg-paper/90 backdrop-blur-md border-b border-espresso/5 px-5 pt-safe pb-3.5">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <!-- Minimal Inline SVG Logo -->
+                    <div class="w-9 h-9 rounded-xl bg-terracotta text-white flex items-center justify-center shadow-sm shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="font-serif text-xl font-bold tracking-tight text-espresso leading-none truncate">Shelfie</h1>
+                        <p class="text-[11px] font-medium text-muted mt-0.5 truncate">Books, movies &amp; games log</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="theme-toggle-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode"
+                        class="w-9 h-9 rounded-full bg-cream text-ink hover:bg-espresso/10 active:scale-95 transition-all flex items-center justify-center">
+                        <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        </svg>
+                        <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                        </svg>
+                    </button>
+                    <button id="export-btn" type="button" title="Export JSON backup" aria-label="Export JSON backup"
+                        class="w-9 h-9 rounded-full bg-cream text-ink hover:bg-espresso/10 active:scale-95 transition-all flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                    </button>
+                    <button id="import-btn" type="button" title="Import JSON backup" aria-label="Import JSON backup"
+                        class="w-9 h-9 rounded-full bg-cream text-ink hover:bg-espresso/10 active:scale-95 transition-all flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </button>
+                    <input type="file" id="import-file-input" accept="application/json,.json" class="hidden">
+
+                    <button id="header-add-btn" type="button" class="inline-flex items-center gap-1.5 bg-espresso text-paper hover:bg-espresso/90 active:scale-95 transition-all px-3.5 py-2 rounded-full text-xs font-semibold shadow-sm" aria-label="Add a new item">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                        Add
+                    </button>
+                </div>
+            </div>
+
+            <!-- Top Media Switcher Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 p-1 bg-cream rounded-2xl mt-3.5" role="tablist" aria-label="Media type">
+                <button type="button" id="media-tab-book" onclick="switchMedia('book')"
+                    class="media-tab flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold transition-all bg-white text-espresso shadow-sm">
+                    <span>Books</span>
+                    <span id="media-count-book" class="text-[10px] px-1.5 py-0.5 rounded-full bg-terracotta-light text-terracotta">0</span>
+                </button>
+                <button type="button" id="media-tab-movie" onclick="switchMedia('movie')"
+                    class="media-tab flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold transition-all text-muted hover:text-espresso">
+                    <span>Movies</span>
+                    <span id="media-count-movie" class="text-[10px] px-1.5 py-0.5 rounded-full bg-paper text-muted">0</span>
+                </button>
+                <button type="button" id="media-tab-game" onclick="switchMedia('game')"
+                    class="media-tab flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold transition-all text-muted hover:text-espresso">
+                    <span>Games</span>
+                    <span id="media-count-game" class="text-[10px] px-1.5 py-0.5 rounded-full bg-paper text-muted">0</span>
+                </button>
+            </div>
+
+            <!-- Quick Summary Stats Bar (Adapts to active medium) -->
+            <div class="grid grid-cols-3 gap-2.5 mt-3">
+                <div class="bg-white/80 rounded-2xl p-2.5 border border-espresso/5 text-center shadow-sm">
+                    <div id="stat-active" class="text-lg font-bold text-terracotta leading-tight">0</div>
+                    <div id="stat-active-label" class="text-[10px] font-semibold uppercase tracking-wider text-muted mt-0.5">Reading</div>
+                </div>
+                <div class="bg-white/80 rounded-2xl p-2.5 border border-espresso/5 text-center shadow-sm">
+                    <div id="stat-done" class="text-lg font-bold text-sage leading-tight">0</div>
+                    <div id="stat-done-label" class="text-[10px] font-semibold uppercase tracking-wider text-muted mt-0.5">Finished</div>
+                </div>
+                <div class="bg-white/80 rounded-2xl p-2.5 border border-espresso/5 text-center shadow-sm">
+                    <div id="stat-metric" class="text-lg font-bold text-espresso leading-tight">0</div>
+                    <div id="stat-metric-label" class="text-[10px] font-semibold uppercase tracking-wider text-muted mt-0.5">Pages Read</div>
+                </div>
+            </div>
+
+            <!-- Monthly Goal Card (Per active media type) -->
+            <div id="goal-card" class="mt-2.5 bg-white/90 rounded-2xl px-3.5 py-2.5 border border-espresso/5 shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span id="goal-month-label" class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Monthly Goal</span>
+                            <span id="goal-badge" class="hidden text-[10px] font-semibold text-sage bg-sage-light px-1.5 py-0.5 rounded-full">Reached</span>
+                        </div>
+                        <p id="goal-summary" class="text-xs font-semibold text-espresso mt-0.5 truncate">0 of 3 books finished</p>
+                    </div>
+                    <button type="button" onclick="openGoalModal()" class="shrink-0 text-[11px] font-semibold text-ink bg-cream hover:bg-espresso/10 active:scale-95 transition-all px-2.5 py-1.5 rounded-xl">
+                        Edit Goal
+                    </button>
+                </div>
+                <div class="w-full h-2 bg-cream rounded-full overflow-hidden mt-2">
+                    <div id="goal-progress-bar" class="h-full rounded-full bg-sage transition-all duration-300 ease-out" style="width: 0%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Content Area -->
+        <main class="flex-1 px-4 pt-4 pb-28">
+            <!-- Shelf Heading & Count -->
+            <div class="flex items-center justify-between px-1 mb-3">
+                <h2 id="shelf-title" class="font-serif text-lg font-semibold text-espresso">Currently Reading</h2>
+                <span id="shelf-count" class="text-xs font-medium text-muted bg-cream px-2.5 py-1 rounded-full">0 items</span>
+            </div>
+
+            <!-- Search / Filter Bar -->
+            <div class="relative mb-3.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="search" id="shelf-search" placeholder="Search title, creator, or notes..." aria-label="Search current shelf"
+                    class="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-white/90 border border-espresso/10 text-xs text-espresso placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all">
+                <button type="button" id="shelf-search-clear" aria-label="Clear search"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-cream text-muted hover:text-espresso flex items-center justify-center transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Items List Container -->
+            <div id="item-list" class="space-y-3.5">
+                <!-- Items dynamically rendered here -->
+            </div>
+
+            <!-- Empty State (shown when active shelf has 0 items) -->
+            <div id="empty-state" class="hidden flex-col items-center justify-center text-center py-14 px-6 bg-white/60 border border-dashed border-espresso/15 rounded-3xl mt-2">
+                <div class="w-14 h-14 rounded-2xl bg-cream text-muted flex items-center justify-center mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    </svg>
+                </div>
+                <h3 id="empty-title" class="font-serif text-base font-semibold text-espresso">Your shelf is quiet</h3>
+                <p id="empty-desc" class="text-xs text-muted mt-1 max-w-[240px]">Tap the button below to add an item to this shelf and start tracking.</p>
+                <button id="empty-add-btn" type="button" class="mt-4 bg-terracotta text-white hover:bg-terracotta-dark active:scale-95 transition-all px-4 py-2.5 rounded-full text-xs font-semibold shadow-sm">
+                    + Add Item
+                </button>
+            </div>
+
+            <!-- Subtle Data Management Footer inside scroll area -->
+            <div class="mt-8 pt-4 border-t border-espresso/5 flex items-center justify-between text-[11px] text-muted px-1">
+                <span id="offline-status">Saved locally · Works offline</span>
+                <button type="button" onclick="openResetModal()" class="font-medium text-muted hover:text-espresso underline underline-offset-2 transition-colors">
+                    Reset Sample Data
+                </button>
+            </div>
+        </main>
+
+        <!-- Floating Action Button (+) for thumb-friendly quick add -->
+        <button id="fab-add-btn" type="button" aria-label="Add a new item"
+            class="fixed bottom-24 right-5 sm:right-[max(1.25rem,calc(50%-15rem))] z-30 w-14 h-14 rounded-full bg-terracotta text-white hover:bg-terracotta-dark active:scale-95 transition-all shadow-lg flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+        </button>
+
+        <!-- Bottom Navigation Bar (Thumb-friendly per-media shelves) -->
+        <nav class="fixed bottom-0 left-0 right-0 z-30 flex justify-center pointer-events-none">
+            <div class="w-full max-w-lg bg-white/95 backdrop-blur-md border-t border-espresso/10 shadow-nav px-3 pt-2 pb-safe pointer-events-auto">
+                <div class="grid grid-cols-3 gap-1">
+                    <!-- In-Progress Tab -->
+                    <button type="button" onclick="switchShelf('active')" id="tab-active" class="shelf-tab flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all text-terracotta bg-terracotta-light/70">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                        <span id="tab-active-label" class="text-[11px] font-semibold mt-1">Reading</span>
+                    </button>
+
+                    <!-- Backlog / Queue Tab -->
+                    <button type="button" onclick="switchShelf('queue')" id="tab-queue" class="shelf-tab flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all text-muted hover:text-espresso">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+                        </svg>
+                        <span id="tab-queue-label" class="text-[11px] font-semibold mt-1">Want to Read</span>
+                    </button>
+
+                    <!-- Completed Tab -->
+                    <button type="button" onclick="switchShelf('done')" id="tab-done" class="shelf-tab flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all text-muted hover:text-espresso">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        <span id="tab-done-label" class="text-[11px] font-semibold mt-1">Read</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Toast Notification Container -->
+        <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+    </div>
+
+    <!-- Add / Edit Item Modal (Bottom Sheet on Mobile) -->
+    <div id="item-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-espresso/40 backdrop-blur-[2px] animate-fade-in">
+        <!-- Backdrop click to close -->
+        <div id="item-modal-backdrop" class="absolute inset-0"></div>
+
+        <div class="relative z-10 w-full max-w-lg bg-paper rounded-t-3xl sm:rounded-3xl shadow-2xl border border-espresso/10 max-h-[92vh] flex flex-col animate-slide-up overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-espresso/5 bg-white/60">
+                <h2 id="modal-title" class="font-serif text-lg font-bold text-espresso">Add Item</h2>
+                <button id="close-modal-btn" type="button" class="w-8 h-8 rounded-full bg-cream text-ink hover:bg-espresso/10 flex items-center justify-center transition-colors" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Form Body -->
+            <form id="item-form" class="p-5 overflow-y-auto space-y-4">
+                <input type="hidden" id="item-id">
+
+                <!-- Media Type Selector -->
+                <div>
+                    <label class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Media Type</label>
+                    <div class="grid grid-cols-3 gap-1.5 p-1 bg-cream rounded-2xl">
+                        <button type="button" id="form-media-book" onclick="setFormMedia('book')" class="py-2 px-2 rounded-xl text-xs font-semibold transition-all bg-white text-espresso shadow-sm">Book</button>
+                        <button type="button" id="form-media-movie" onclick="setFormMedia('movie')" class="py-2 px-2 rounded-xl text-xs font-semibold transition-all text-muted hover:text-espresso">Movie</button>
+                        <button type="button" id="form-media-game" onclick="setFormMedia('game')" class="py-2 px-2 rounded-xl text-xs font-semibold transition-all text-muted hover:text-espresso">Game</button>
+                    </div>
+                    <input type="hidden" id="item-media" value="book">
+                </div>
+
+                <div>
+                    <label for="item-title" class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Title <span class="text-terracotta">*</span></label>
+                    <input type="text" id="item-title" required placeholder="e.g. Tomorrow, and Tomorrow, and Tomorrow" class="w-full px-4 py-3 rounded-2xl bg-white border border-espresso/10 text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all">
+                </div>
+
+                <div>
+                    <label for="item-creator" id="item-creator-label" class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Author <span class="text-terracotta">*</span></label>
+                    <input type="text" id="item-creator" required placeholder="e.g. Gabrielle Zevin" class="w-full px-4 py-3 rounded-2xl bg-white border border-espresso/10 text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div id="total-unit-wrapper">
+                        <label for="item-total" id="item-total-label" class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Total Pages</label>
+                        <input type="number" id="item-total" min="1" max="100000" value="300" oninput="updateFormProgressUI()" class="w-full px-4 py-3 rounded-2xl bg-white border border-espresso/10 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all">
+                    </div>
+
+                    <div>
+                        <label for="item-shelf" class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Shelf</label>
+                        <select id="item-shelf" onchange="handleShelfChangeInModal()" class="w-full px-4 py-3 rounded-2xl bg-white border border-espresso/10 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all appearance-none">
+                            <!-- Options populated dynamically per media type -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Game Platform Tag (Games only) -->
+                <div id="game-platform-wrapper" class="hidden">
+                    <label for="item-platform" class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Platform</label>
+                    <div class="flex flex-wrap gap-1.5 mb-2">
+                        <button type="button" onclick="setPlatform('PS5')" class="px-2.5 py-1 rounded-full bg-cream text-xs font-medium text-ink hover:bg-espresso/10">PS5</button>
+                        <button type="button" onclick="setPlatform('Switch')" class="px-2.5 py-1 rounded-full bg-cream text-xs font-medium text-ink hover:bg-espresso/10">Switch</button>
+                        <button type="button" onclick="setPlatform('PC')" class="px-2.5 py-1 rounded-full bg-cream text-xs font-medium text-ink hover:bg-espresso/10">PC</button>
+                        <button type="button" onclick="setPlatform('Xbox')" class="px-2.5 py-1 rounded-full bg-cream text-xs font-medium text-ink hover:bg-espresso/10">Xbox</button>
+                        <button type="button" onclick="setPlatform('Mobile')" class="px-2.5 py-1 rounded-full bg-cream text-xs font-medium text-ink hover:bg-espresso/10">Mobile</button>
+                    </div>
+                    <input type="text" id="item-platform" placeholder="e.g. Switch, PC, PS5" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-espresso/10 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+                </div>
+
+                <!-- Movie Rewatch Count (Movies only) -->
+                <div id="movie-rewatch-wrapper" class="hidden">
+                    <label for="item-rewatches" class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Rewatch Count</label>
+                    <input type="number" id="item-rewatches" min="0" max="999" value="0" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-espresso/10 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+                </div>
+
+                <!-- Reading / Watching / Playing Dates (Start & Finish) -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="item-start-date" class="block text-xs font-semibold text-ink uppercase tracking-wider">Started</label>
+                            <button type="button" onclick="document.getElementById('item-start-date').value = ''" class="text-[10px] font-medium text-muted hover:text-espresso transition-colors">Clear</button>
+                        </div>
+                        <input type="date" id="item-start-date" class="w-full px-3 py-2.5 rounded-2xl bg-white border border-espresso/10 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="item-finish-date" class="block text-xs font-semibold text-ink uppercase tracking-wider">Finished</label>
+                            <button type="button" onclick="document.getElementById('item-finish-date').value = ''" class="text-[10px] font-medium text-muted hover:text-espresso transition-colors">Clear</button>
+                        </div>
+                        <input type="date" id="item-finish-date" class="w-full px-3 py-2.5 rounded-2xl bg-white border border-espresso/10 text-xs text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all">
+                    </div>
+                </div>
+
+                <!-- Preferred Progress Tracking Mode -->
+                <div>
+                    <label class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Progress Tracking Mode</label>
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-cream rounded-2xl">
+                        <button type="button" onclick="setFormMode('unit')" id="form-mode-unit" class="py-2.5 px-3 rounded-xl text-xs font-semibold transition-all bg-white text-espresso shadow-sm">
+                            By Pages
+                        </button>
+                        <button type="button" onclick="setFormMode('percent')" id="form-mode-percent" class="py-2.5 px-3 rounded-xl text-xs font-semibold transition-all text-muted hover:text-espresso">
+                            By Percentage %
+                        </button>
+                    </div>
+                    <input type="hidden" id="item-mode" value="unit">
+                </div>
+
+                <!-- Exact Current Progress Input -->
+                <div id="form-progress-wrapper">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="item-current-progress" id="form-progress-label" class="block text-xs font-semibold text-ink uppercase tracking-wider">Current Page</label>
+                        <span id="form-progress-hint" class="text-[10px] font-medium text-muted">Out of 300 pages</span>
+                    </div>
+                    <div class="relative">
+                        <input type="number" id="item-current-progress" min="0" step="any" value="0" class="w-full px-4 pr-16 py-3 rounded-2xl bg-white border border-espresso/10 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all">
+                        <span id="form-progress-suffix" class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-muted">/ 300</span>
+                    </div>
+                </div>
+
+                <!-- Star Rating (Optional 1-5) -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-semibold text-ink uppercase tracking-wider">Rating</label>
+                        <button type="button" onclick="selectRating(0)" class="text-[10px] font-medium text-muted hover:text-espresso transition-colors">Clear</button>
+                    </div>
+                    <div id="rating-picker" class="flex items-center gap-1.5"></div>
+                    <input type="hidden" id="item-rating" value="0">
+                </div>
+
+                <!-- Short Notes -->
+                <div>
+                    <label for="item-notes" class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Notes</label>
+                    <textarea id="item-notes" rows="2" maxlength="500" placeholder="Favorite quotes, thoughts, or where you left off..."
+                        class="w-full px-4 py-2.5 rounded-2xl bg-white border border-espresso/10 text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Cover Accent Color Picker -->
+                <div>
+                    <label class="block text-xs font-semibold text-ink uppercase tracking-wider mb-2">Accent Color</label>
+                    <div id="color-picker" class="flex items-center gap-3 flex-wrap"></div>
+                    <input type="hidden" id="item-color" value="#C06C54">
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="pt-2 flex items-center gap-2.5">
+                    <button type="button" id="delete-item-btn" onclick="requestDeleteCurrentItem()" class="hidden px-4 py-3.5 rounded-2xl bg-red-50 text-red-700 hover:bg-red-100 text-sm font-semibold transition-colors">
+                        Delete
+                    </button>
+                    <button type="submit" class="flex-1 bg-espresso text-paper hover:bg-espresso/90 active:scale-[0.98] transition-all py-3.5 rounded-2xl text-sm font-semibold shadow-sm">
+                        Save Item
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Delete / Reset Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/45 backdrop-blur-[2px] p-5 animate-fade-in">
+        <div class="bg-paper rounded-3xl p-5 w-full max-w-xs shadow-2xl border border-espresso/10 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                </svg>
+            </div>
+            <h3 id="confirm-title" class="font-serif text-base font-bold text-espresso">Remove this item?</h3>
+            <p id="confirm-desc" class="text-xs text-muted mt-1">This will permanently remove it from your shelves.</p>
+            <div class="grid grid-cols-2 gap-2.5 mt-5">
+                <button type="button" onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-cream text-espresso text-xs font-semibold hover:bg-espresso/10 transition-colors">Cancel</button>
+                <button type="button" id="confirm-action-btn" onclick="executeConfirmAction()" class="py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Goal Modal -->
+    <div id="goal-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-espresso/45 backdrop-blur-[2px] animate-fade-in">
+        <div id="goal-modal-backdrop" onclick="closeGoalModal()" class="absolute inset-0"></div>
+        <div class="relative z-10 w-full max-w-sm bg-paper rounded-t-3xl sm:rounded-3xl shadow-2xl border border-espresso/10 p-5 animate-slide-up">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 id="goal-modal-title" class="font-serif text-lg font-bold text-espresso">Monthly Goal</h3>
+                    <p id="goal-modal-subtitle" class="text-xs text-muted">Based on items finished this month</p>
+                </div>
+                <button type="button" onclick="closeGoalModal()" class="w-8 h-8 rounded-full bg-cream text-ink hover:bg-espresso/10 flex items-center justify-center transition-colors" aria-label="Close goal modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="goal-form" onsubmit="handleSaveGoal(event)" class="space-y-4">
+                <div>
+                    <label for="goal-target-input" id="goal-target-label" class="block text-xs font-semibold text-ink uppercase tracking-wider mb-1.5">Target Books This Month</label>
+                    <input type="number" id="goal-target-input" min="0" max="200" step="1" value="3" class="w-full px-4 py-3 rounded-2xl bg-white border border-espresso/10 text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+                    <p class="text-[11px] text-muted mt-1.5">Set to 0 to pause this media type's monthly goal.</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="closeGoalModal()" class="flex-1 py-3 rounded-2xl bg-cream text-espresso text-sm font-semibold hover:bg-espresso/10 transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 py-3 rounded-2xl bg-espresso text-paper text-sm font-semibold hover:bg-espresso/90 transition-colors">Save Goal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * Shelfie Multi-Media Tracker
+         * Persists Books, Movies, and Games in localStorage with backward-compatible
+         * migration from earlier PageTurn storage keys.
+         */
+        const STORAGE_KEY = 'shelfie_media_v1';
+        const GOALS_STORAGE_KEY = 'shelfie_goals_v1';
+        const THEME_STORAGE_KEY = 'shelfie_theme_v1';
+        const LEGACY_MEDIA_KEY = 'pageturn_media_v1';
+        const LEGACY_BOOKS_KEY = 'pageturn_books_v1';
+
+        const DEFAULT_GOALS = {
+            book: 3,
+            movie: 4,
+            game: 2
+        };
+
+        const MEDIA_CONFIG = {
+            book: {
+                label: 'Books',
+                singular: 'Book',
+                defaultTotal: 300,
+                unitShort: 'pgs',
+                unitModeLabel: 'By Pages',
+                creatorLabel: 'Author',
+                creatorPlaceholder: 'e.g. Gabrielle Zevin',
+                totalLabel: 'Total Pages',
+                currentLabel: 'Current Page',
+                statActive: 'Reading',
+                statDone: 'Read',
+                statMetric: 'Pages Logged',
+                shelves: {
+                    active: {
+                        tab: 'Reading',
+                        title: 'Currently Reading',
+                        emptyTitle: 'No books in progress',
+                        emptyDesc: 'Add a book you are reading right now to track exact pages or percentage.'
+                    },
+                    queue: {
+                        tab: 'Want to Read',
+                        title: 'Want to Read',
+                        emptyTitle: 'Your reading list is empty',
+                        emptyDesc: 'Save books here so you always have a next read lined up.'
+                    },
+                    done: {
+                        tab: 'Read',
+                        title: 'Finished Books',
+                        emptyTitle: 'No finished books yet',
+                        emptyDesc: 'Completed books and your reading dates will appear here.'
+                    }
+                }
+            },
+            movie: {
+                label: 'Movies',
+                singular: 'Movie',
+                defaultTotal: 120,
+                unitShort: 'min',
+                unitModeLabel: 'By Minutes',
+                creatorLabel: 'Director',
+                creatorPlaceholder: 'e.g. Denis Villeneuve',
+                totalLabel: 'Runtime (min)',
+                currentLabel: 'Minutes Watched',
+                statActive: 'Watching',
+                statDone: 'Watched',
+                statMetric: 'Minutes Logged',
+                shelves: {
+                    active: {
+                        tab: 'Watching',
+                        title: 'Currently Watching',
+                        emptyTitle: 'Nothing mid-watch',
+                        emptyDesc: 'Add a movie to track exact minutes watched or percentage.'
+                    },
+                    queue: {
+                        tab: 'Watchlist',
+                        title: 'Watchlist',
+                        emptyTitle: 'Your watchlist is empty',
+                        emptyDesc: 'Queue up films for movie night.'
+                    },
+                    done: {
+                        tab: 'Watched',
+                        title: 'Watched Movies',
+                        emptyTitle: 'No watched movies yet',
+                        emptyDesc: 'Films you finish—plus rewatches—will show up here.'
+                    }
+                }
+            },
+            game: {
+                label: 'Games',
+                singular: 'Game',
+                defaultTotal: 40,
+                unitShort: 'hrs',
+                unitModeLabel: 'By Hours',
+                creatorLabel: 'Studio / Dev',
+                creatorPlaceholder: 'e.g. Supergiant Games',
+                totalLabel: 'Est. Hours',
+                currentLabel: 'Hours Played',
+                statActive: 'Playing',
+                statDone: 'Beaten',
+                statMetric: 'Hours Logged',
+                shelves: {
+                    active: {
+                        tab: 'Playing',
+                        title: 'Currently Playing',
+                        emptyTitle: 'No active playthroughs',
+                        emptyDesc: 'Track exact hours played or completion percentage.'
+                    },
+                    queue: {
+                        tab: 'Backlog',
+                        title: 'Backlog',
+                        emptyTitle: 'Your backlog is clear',
+                        emptyDesc: 'Keep games you plan to play in one place.'
+                    },
+                    done: {
+                        tab: 'Beaten',
+                        title: 'Completed Games',
+                        emptyTitle: 'No completed games yet',
+                        emptyDesc: 'Games you beat and their dates will appear here.'
+                    }
+                }
+            }
+        };
+
+        const COVER_COLORS = [
+            { hex: '#C06C54', name: 'Terracotta' },
+            { hex: '#5E7A68', name: 'Sage' },
+            { hex: '#4A617A', name: 'Slate Blue' },
+            { hex: '#B58B4D', name: 'Ochre' },
+            { hex: '#7D5A68', name: 'Plum' },
+            { hex: '#5C544E', name: 'Warm Charcoal' }
+        ];
+
+        const DEFAULT_ITEMS = [
+            {
+                id: 'book-sample-1',
+                media: 'book',
+                title: 'Tomorrow, and Tomorrow, and Tomorrow',
+                creator: 'Gabrielle Zevin',
+                total: 416,
+                current: 184,
+                shelf: 'active',
+                mode: 'unit',
+                color: '#C06C54',
+                platform: '',
+                rewatches: 0,
+                startDate: '2026-12-12',
+                finishDate: '',
+                updatedAt: Date.now() - 1000
+            },
+            {
+                id: 'book-sample-2',
+                media: 'book',
+                title: 'Piranesi',
+                creator: 'Susanna Clarke',
+                total: 272,
+                current: 0,
+                shelf: 'queue',
+                mode: 'unit',
+                color: '#B58B4D',
+                platform: '',
+                rewatches: 0,
+                startDate: '',
+                finishDate: '',
+                updatedAt: Date.now() - 2000
+            },
+            {
+                id: 'book-sample-3',
+                media: 'book',
+                title: 'Project Hail Mary',
+                creator: 'Andy Weir',
+                total: 496,
+                current: 496,
+                shelf: 'done',
+                mode: 'unit',
+                color: '#5E7A68',
+                platform: '',
+                rewatches: 0,
+                startDate: '2026-11-03',
+                finishDate: '2026-11-17',
+                updatedAt: Date.now() - 3000
+            },
+            {
+                id: 'movie-sample-1',
+                media: 'movie',
+                title: 'Dune: Part Two',
+                creator: 'Denis Villeneuve',
+                total: 166,
+                current: 95,
+                shelf: 'active',
+                mode: 'unit',
+                color: '#4A617A',
+                platform: '',
+                rewatches: 0,
+                startDate: '2026-12-25',
+                finishDate: '',
+                updatedAt: Date.now() - 4000
+            },
+            {
+                id: 'movie-sample-2',
+                media: 'movie',
+                title: 'Past Lives',
+                creator: 'Celine Song',
+                total: 106,
+                current: 0,
+                shelf: 'queue',
+                mode: 'unit',
+                color: '#7D5A68',
+                platform: '',
+                rewatches: 0,
+                startDate: '',
+                finishDate: '',
+                updatedAt: Date.now() - 5000
+            },
+            {
+                id: 'movie-sample-3',
+                media: 'movie',
+                title: 'Arrival',
+                creator: 'Denis Villeneuve',
+                total: 116,
+                current: 116,
+                shelf: 'done',
+                mode: 'unit',
+                color: '#5E7A68',
+                platform: '',
+                rewatches: 2,
+                startDate: '2026-10-10',
+                finishDate: '2026-10-10',
+                updatedAt: Date.now() - 6000
+            },
+            {
+                id: 'game-sample-1',
+                media: 'game',
+                title: 'Hades II',
+                creator: 'Supergiant Games',
+                total: 40,
+                current: 26,
+                shelf: 'active',
+                mode: 'percent',
+                color: '#C06C54',
+                platform: 'PC',
+                rewatches: 0,
+                startDate: '2026-12-01',
+                finishDate: '',
+                updatedAt: Date.now() - 7000
+            },
+            {
+                id: 'game-sample-2',
+                media: 'game',
+                title: 'Metaphor: ReFantazio',
+                creator: 'Studio Zero',
+                total: 75,
+                current: 0,
+                shelf: 'queue',
+                mode: 'unit',
+                color: '#4A617A',
+                platform: 'PS5',
+                rewatches: 0,
+                startDate: '',
+                finishDate: '',
+                updatedAt: Date.now() - 8000
+            },
+            {
+                id: 'game-sample-3',
+                media: 'game',
+                title: 'Dave the Diver',
+                creator: 'MINTROCKET',
+                total: 28,
+                current: 28,
+                shelf: 'done',
+                mode: 'unit',
+                color: '#5E7A68',
+                platform: 'Switch',
+                rewatches: 0,
+                startDate: '2026-09-12',
+                finishDate: '2026-09-29',
+                updatedAt: Date.now() - 9000
+            }
+        ];
+
+        // App State
+        let items = [];
+        let goals = { ...DEFAULT_GOALS };
+        let activeMedia = 'book'; // 'book' | 'movie' | 'game'
+        let activeShelf = 'active'; // 'active' | 'queue' | 'done'
+        let pendingDeleteId = null;
+        let confirmMode = 'delete'; // 'delete' | 'reset' | 'import'
+        let searchQuery = '';
+        let pendingImportPayload = null;
+
+        function initApp() {
+            loadItems();
+            loadGoals();
+            renderColorPicker();
+            renderRatingPicker();
+            syncThemeUI();
+            wireStaticListeners();
+            registerOfflineSupport();
+            render();
+        }
+
+        function registerOfflineSupport() {
+            const statusEl = document.getElementById('offline-status');
+            const updateStatus = () => {
+                if (!statusEl) return;
+                statusEl.textContent = navigator.onLine
+                    ? 'Saved locally · Works offline'
+                    : 'Offline mode · Saved locally';
+            };
+            updateStatus();
+            window.addEventListener('online', updateStatus);
+            window.addEventListener('offline', updateStatus);
+
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+        }
+
+        function wireStaticListeners() {
+            const headerAddBtn = document.getElementById('header-add-btn');
+            const emptyAddBtn = document.getElementById('empty-add-btn');
+            const fabAddBtn = document.getElementById('fab-add-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalBackdrop = document.getElementById('item-modal-backdrop');
+            const itemForm = document.getElementById('item-form');
+            const exportBtn = document.getElementById('export-btn');
+            const importBtn = document.getElementById('import-btn');
+            const importInput = document.getElementById('import-file-input');
+
+            if (headerAddBtn) headerAddBtn.addEventListener('click', () => openAddModal());
+            if (emptyAddBtn) emptyAddBtn.addEventListener('click', () => openAddModal());
+            if (fabAddBtn) fabAddBtn.addEventListener('click', () => openAddModal());
+            if (closeModalBtn) closeModalBtn.addEventListener('click', () => closeItemModal());
+            if (modalBackdrop) modalBackdrop.addEventListener('click', () => closeItemModal());
+            if (itemForm) itemForm.addEventListener('submit', handleSaveItem);
+            if (exportBtn) exportBtn.addEventListener('click', exportJsonBackup);
+            if (importBtn && importInput) {
+                importBtn.addEventListener('click', () => importInput.click());
+                importInput.addEventListener('change', handleImportJson);
+            }
+            const themeBtn = document.getElementById('theme-toggle-btn');
+            if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+            const searchInput = document.getElementById('shelf-search');
+            const searchClear = document.getElementById('shelf-search-clear');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value || '';
+                    if (searchClear) searchClear.classList.toggle('hidden', !searchQuery);
+                    render();
+                });
+            }
+            if (searchClear && searchInput) {
+                searchClear.addEventListener('click', () => {
+                    searchQuery = '';
+                    searchInput.value = '';
+                    searchClear.classList.add('hidden');
+                    render();
+                });
+            }
+        }
+
+        function loadItems() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        items = parsed;
+                        return;
+                    }
+                }
+                // Migrate from pageturn_media_v1 if present
+                const legacyMediaRaw = localStorage.getItem(LEGACY_MEDIA_KEY);
+                if (legacyMediaRaw) {
+                    const parsedMedia = JSON.parse(legacyMediaRaw);
+                    if (Array.isArray(parsedMedia)) {
+                        items = parsedMedia;
+                        saveItems();
+                        return;
+                    }
+                }
+                // Migrate legacy books from earlier PageTurn version if present
+                const legacyRaw = localStorage.getItem(LEGACY_BOOKS_KEY);
+                if (legacyRaw) {
+                    const legacyBooks = JSON.parse(legacyRaw);
+                    if (Array.isArray(legacyBooks) && legacyBooks.length > 0) {
+                        const shelfMap = { reading: 'active', want: 'queue', read: 'done' };
+                        const migrated = legacyBooks.map(b => ({
+                            id: b.id || ('book-' + Date.now() + Math.random()),
+                            media: 'book',
+                            title: b.title || 'Untitled Book',
+                            creator: b.author || 'Unknown Author',
+                            total: Math.max(1, Number(b.totalPages) || 300),
+                            current: Math.max(0, Number(b.currentPage) || 0),
+                            shelf: shelfMap[b.shelf] || 'active',
+                            mode: b.mode === 'percent' ? 'percent' : 'unit',
+                            color: b.color || '#C06C54',
+                            platform: '',
+                            rewatches: 0,
+                            startDate: b.startDate || '',
+                            finishDate: b.finishDate || '',
+                            updatedAt: b.updatedAt || Date.now()
+                        }));
+                        const nonBookSamples = DEFAULT_ITEMS.filter(i => i.media !== 'book');
+                        items = [...migrated, ...nonBookSamples];
+                        saveItems();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not load saved media items:', e);
+            }
+            items = DEFAULT_ITEMS.map(item => ({ ...item }));
+            saveItems();
+        }
+
+        function saveItems() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            } catch (e) {
+                console.warn('Could not save media items:', e);
+            }
+        }
+
+        function loadGoals() {
+            try {
+                const raw = localStorage.getItem(GOALS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    goals = {
+                        book: Math.max(0, parseInt(parsed.book, 10) || 0),
+                        movie: Math.max(0, parseInt(parsed.movie, 10) || 0),
+                        game: Math.max(0, parseInt(parsed.game, 10) || 0)
+                    };
+                    return;
+                }
+            } catch (e) {
+                console.warn('Could not load saved goals:', e);
+            }
+            goals = { ...DEFAULT_GOALS };
+            saveGoals();
+        }
+
+        function saveGoals() {
+            try {
+                localStorage.setItem(GOALS_STORAGE_KEY, JSON.stringify(goals));
+            } catch (e) {
+                console.warn('Could not save goals:', e);
+            }
+        }
+
+        function getCurrentMonthPrefix() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function getCurrentMonthName() {
+            return new Date().toLocaleDateString('en-US', { month: 'long' });
+        }
+
+        function getCompletedThisMonthCount(media) {
+            const prefix = getCurrentMonthPrefix();
+            return items.filter(item =>
+                item.media === media &&
+                item.shelf === 'done' &&
+                typeof item.finishDate === 'string' &&
+                item.finishDate.startsWith(prefix)
+            ).length;
+        }
+
+        function getTodayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return '';
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function getDaysBetween(startStr, endStr) {
+            if (!startStr || !endStr) return null;
+            const sParts = startStr.split('-').map(Number);
+            const eParts = endStr.split('-').map(Number);
+            if (sParts.length !== 3 || eParts.length !== 3 || sParts.some(isNaN) || eParts.some(isNaN)) {
+                return null;
+            }
+            const startUtc = Date.UTC(sParts[0], sParts[1] - 1, sParts[2]);
+            const endUtc = Date.UTC(eParts[0], eParts[1] - 1, eParts[2]);
+            const diffDays = Math.round((endUtc - startUtc) / (1000 * 60 * 60 * 24));
+            return diffDays >= 0 ? diffDays : null;
+        }
+
+        function getPercent(item) {
+            const cfg = MEDIA_CONFIG[item.media] || MEDIA_CONFIG.book;
+            const total = Math.max(1, Number(item.total) || cfg.defaultTotal);
+            const current = Math.max(0, Math.min(total, Number(item.current) || 0));
+            return Math.round((current / total) * 100);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function switchMedia(media) {
+            if (!MEDIA_CONFIG[media]) return;
+            activeMedia = media;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchShelf(shelf) {
+            activeShelf = shelf;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderColorPicker() {
+            const container = document.getElementById('color-picker');
+            if (!container) return;
+            container.innerHTML = COVER_COLORS.map(c => `
+                <button type="button" data-color="${c.hex}" title="${c.name}" aria-label="${c.name}"
+                    class="color-swatch w-9 h-9 rounded-full transition-all border-2 border-white shadow-sm ring-2 ring-transparent hover:scale-105"
+                    style="background-color: ${c.hex};"></button>
+            `).join('');
+
+            container.querySelectorAll('.color-swatch').forEach(btn => {
+                btn.addEventListener('click', () => selectColor(btn.getAttribute('data-color')));
+            });
+        }
+
+        function selectColor(hex) {
+            document.getElementById('item-color').value = hex;
+            document.querySelectorAll('.color-swatch').forEach(btn => {
+                const selected = btn.getAttribute('data-color') === hex;
+                btn.classList.toggle('ring-espresso', selected);
+                btn.classList.toggle('scale-110', selected);
+                btn.classList.toggle('ring-transparent', !selected);
+            });
+        }
+
+        function syncThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const moon = document.getElementById('theme-icon-moon');
+            const sun = document.getElementById('theme-icon-sun');
+            const meta = document.getElementById('theme-color-meta');
+            if (moon) moon.classList.toggle('hidden', isDark);
+            if (sun) sun.classList.toggle('hidden', !isDark);
+            if (meta) meta.setAttribute('content', isDark ? '#1C1815' : '#FAF7F2');
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+            } catch (e) {}
+            syncThemeUI();
+        }
+
+        function renderRatingPicker() {
+            const container = document.getElementById('rating-picker');
+            if (!container) return;
+            container.innerHTML = [1, 2, 3, 4, 5].map(n => `
+                <button type="button" data-star="${n}" aria-label="${n} star${n > 1 ? 's' : ''}"
+                    class="star-btn w-9 h-9 rounded-xl bg-cream/70 hover:bg-cream flex items-center justify-center transition-all text-muted">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </button>
+            `).join('');
+            container.querySelectorAll('.star-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const n = parseInt(btn.getAttribute('data-star'), 10) || 0;
+                    const cur = parseInt(document.getElementById('item-rating').value, 10) || 0;
+                    selectRating(cur === n ? 0 : n);
+                });
+            });
+        }
+
+        function selectRating(rating) {
+            const val = Math.max(0, Math.min(5, parseInt(rating, 10) || 0));
+            document.getElementById('item-rating').value = String(val);
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const n = parseInt(btn.getAttribute('data-star'), 10);
+                const filled = n <= val;
+                const svg = btn.querySelector('svg');
+                btn.classList.toggle('text-terracotta', filled);
+                btn.classList.toggle('text-muted', !filled);
+                if (svg) svg.setAttribute('fill', filled ? 'currentColor' : 'none');
+            });
+        }
+
+        function setPlatform(name) {
+            document.getElementById('item-platform').value = name;
+        }
+
+        function render() {
+            const cfg = MEDIA_CONFIG[activeMedia];
+
+            // Media switcher counts & styles
+            ['book', 'movie', 'game'].forEach(key => {
+                const tab = document.getElementById(`media-tab-${key}`);
+                const badge = document.getElementById(`media-count-${key}`);
+                const count = items.filter(i => i.media === key).length;
+                if (badge) badge.textContent = count;
+                if (tab) {
+                    const active = key === activeMedia;
+                    tab.className = 'media-tab flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-semibold transition-all ' +
+                        (active ? 'bg-white text-espresso shadow-sm' : 'text-muted hover:text-espresso');
+                }
+            });
+
+            // Stats for active media
+            const mediaItems = items.filter(i => i.media === activeMedia);
+            const activeItems = mediaItems.filter(i => i.shelf === 'active');
+            const doneItems = mediaItems.filter(i => i.shelf === 'done');
+            const totalMetric = mediaItems.reduce((sum, i) => {
+                if (i.shelf === 'done') return sum + (Number(i.total) || 0);
+                if (i.shelf === 'active') return sum + (Number(i.current) || 0);
+                return sum;
+            }, 0);
+
+            document.getElementById('stat-active').textContent = activeItems.length;
+            document.getElementById('stat-active-label').textContent = cfg.statActive;
+            document.getElementById('stat-done').textContent = doneItems.length;
+            document.getElementById('stat-done-label').textContent = cfg.statDone;
+            document.getElementById('stat-metric').textContent = Math.round(totalMetric).toLocaleString();
+            document.getElementById('stat-metric-label').textContent = cfg.statMetric;
+
+            // Monthly goal card for active media
+            const targetGoal = Math.max(0, Number(goals[activeMedia]) || 0);
+            const completedThisMonth = getCompletedThisMonthCount(activeMedia);
+            const monthName = getCurrentMonthName();
+            const noun = targetGoal === 1 ? cfg.singular.toLowerCase() : cfg.label.toLowerCase();
+            const goalPct = targetGoal > 0 ? Math.min(100, Math.round((completedThisMonth / targetGoal) * 100)) : 0;
+            const goalReached = targetGoal > 0 && completedThisMonth >= targetGoal;
+
+            document.getElementById('goal-month-label').textContent = `${monthName} Goal`;
+            document.getElementById('goal-badge').classList.toggle('hidden', !goalReached);
+            document.getElementById('goal-summary').textContent = targetGoal > 0
+                ? `${completedThisMonth} of ${targetGoal} ${noun} finished`
+                : `No monthly ${cfg.singular.toLowerCase()} goal set`;
+            document.getElementById('goal-progress-bar').style.width = `${goalPct}%`;
+
+            // Bottom shelf tab labels & styles
+            const shelfStyles = {
+                active: 'text-terracotta bg-terracotta-light/70',
+                queue: 'text-espresso bg-cream',
+                done: 'text-sage bg-sage-light/80'
+            };
+            ['active', 'queue', 'done'].forEach(key => {
+                const el = document.getElementById(`tab-${key}`);
+                const lbl = document.getElementById(`tab-${key}-label`);
+                if (lbl) lbl.textContent = cfg.shelves[key].tab;
+                if (el) {
+                    el.className = 'shelf-tab flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all ' +
+                        (activeShelf === key ? shelfStyles[key] : 'text-muted hover:text-espresso');
+                }
+            });
+
+            // Shelf list (with optional live search filter)
+            const q = searchQuery.trim().toLowerCase();
+            const shelfItems = mediaItems
+                .filter(i => i.shelf === activeShelf)
+                .filter(i => {
+                    if (!q) return true;
+                    return (
+                        (i.title || '').toLowerCase().includes(q) ||
+                        (i.creator || '').toLowerCase().includes(q) ||
+                        (i.platform || '').toLowerCase().includes(q) ||
+                        (i.notes || '').toLowerCase().includes(q)
+                    );
+                })
+                .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+            const shelfCfg = cfg.shelves[activeShelf];
+            document.getElementById('shelf-title').textContent = shelfCfg.title;
+            document.getElementById('shelf-count').textContent = `${shelfItems.length} ${shelfItems.length === 1 ? 'item' : 'items'}`;
+
+            const listEl = document.getElementById('item-list');
+            const emptyEl = document.getElementById('empty-state');
+
+            if (shelfItems.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+                emptyEl.classList.add('flex');
+                if (q) {
+                    document.getElementById('empty-title').textContent = 'No matches found';
+                    document.getElementById('empty-desc').textContent = `Nothing on this shelf matches "${searchQuery.trim()}".`;
+                    document.getElementById('empty-add-btn').textContent = `+ Add ${cfg.singular}`;
+                } else {
+                    document.getElementById('empty-title').textContent = shelfCfg.emptyTitle;
+                    document.getElementById('empty-desc').textContent = shelfCfg.emptyDesc;
+                    document.getElementById('empty-add-btn').textContent = `+ Add ${cfg.singular}`;
+                }
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            emptyEl.classList.remove('flex');
+            listEl.innerHTML = shelfItems.map(item => renderItemCard(item)).join('');
+        }
+
+        function renderItemCard(item) {
+            const cfg = MEDIA_CONFIG[item.media] || MEDIA_CONFIG.book;
+            const total = Math.max(1, Number(item.total) || cfg.defaultTotal);
+            const current = Math.max(0, Math.min(total, Number(item.current) || 0));
+            const percent = getPercent(item);
+            const mode = item.mode === 'percent' ? 'percent' : 'unit';
+            const isActive = item.shelf === 'active';
+            const isQueue = item.shelf === 'queue';
+            const isDone = item.shelf === 'done';
+
+            const statusText = mode === 'percent'
+                ? `${percent}% complete <span class="text-muted font-normal">(${current}/${total} ${cfg.unitShort})</span>`
+                : `${current} / ${total} ${cfg.unitShort} <span class="text-muted font-normal">(${percent}%)</span>`;
+
+            let dateHtml = '';
+            const parts = [];
+            if (item.startDate) parts.push(`Started ${formatDate(item.startDate)}`);
+            if (item.finishDate) parts.push(`Finished ${formatDate(item.finishDate)}`);
+            const days = isDone ? getDaysBetween(item.startDate, item.finishDate) : null;
+            if (parts.length > 0) {
+                dateHtml = `<div class="text-[11px] text-muted mt-2 flex items-center flex-wrap gap-1.5">
+                    <span>${parts.join(' · ')}</span>
+                    ${days !== null ? `<span class="text-[10px] font-semibold text-sage bg-sage-light/80 px-1.5 py-0.5 rounded-full">${days} ${days === 1 ? 'day' : 'days'}</span>` : ''}
+                </div>`;
+            }
+
+            const platformBadge = (item.media === 'game' && item.platform)
+                ? `<span class="text-[10px] font-semibold text-ink bg-cream px-2 py-0.5 rounded-full">${escapeHtml(item.platform)}</span>`
+                : '';
+
+            const rewatchBadge = (item.media === 'movie' && Number(item.rewatches) > 0)
+                ? `<span class="text-[10px] font-semibold text-ink bg-cream px-2 py-0.5 rounded-full">${Number(item.rewatches)}× watched</span>`
+                : '';
+
+            const ratingNum = Math.max(0, Math.min(5, parseInt(item.rating, 10) || 0));
+            const ratingBadge = ratingNum > 0
+                ? `<span class="text-[10px] font-semibold text-terracotta bg-terracotta-light/70 px-2 py-0.5 rounded-full tracking-tight" aria-label="Rated ${ratingNum} out of 5">${'★'.repeat(ratingNum)}${'☆'.repeat(5 - ratingNum)}</span>`
+                : '';
+
+            const notesHtml = (item.notes && item.notes.trim())
+                ? `<p class="text-[11px] text-ink/85 mt-2 leading-relaxed line-clamp-2 italic bg-paper/70 px-2.5 py-1.5 rounded-xl border border-espresso/5">${escapeHtml(item.notes.trim())}</p>`
+                : '';
+
+            return `
+                <article class="bg-white rounded-3xl shadow-card overflow-hidden transition-all">
+                    <div class="p-4 flex gap-3.5">
+                        <!-- Stylized Cover Spine -->
+                        <div class="w-12 h-[68px] rounded-xl shrink-0 shadow-sm flex flex-col justify-between p-1.5 relative overflow-hidden" style="background-color: ${escapeHtml(item.color || '#C06C54')}">
+                            <div class="absolute inset-y-0 left-1 w-[2px] bg-black/15"></div>
+                            <div class="w-full h-[2px] bg-white/30 rounded-full mt-1"></div>
+                            <div class="text-white/90 font-serif font-bold text-xs text-center leading-none">${escapeHtml((item.title || 'M').charAt(0).toUpperCase())}</div>
+                            <div class="w-2/3 h-[2px] bg-white/30 rounded-full mx-auto mb-0.5"></div>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h3 class="font-serif font-bold text-[15px] text-espresso leading-snug truncate">${escapeHtml(item.title)}</h3>
+                                    <p class="text-xs text-muted truncate mt-0.5">${escapeHtml(item.creator)}</p>
+                                </div>
+                                <button type="button" onclick="openEditModal('${item.id}')" class="w-8 h-8 -mt-1 -mr-1.5 rounded-full text-muted hover:text-espresso hover:bg-cream flex items-center justify-center shrink-0 transition-colors" aria-label="Edit item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center flex-wrap gap-1.5 mt-1.5">
+                                ${ratingBadge}
+                                ${platformBadge}
+                                ${rewatchBadge}
+                            </div>
+
+                            ${isActive ? `
+                                <div class="mt-2.5">
+                                    <div class="flex items-center justify-between text-[11px] font-semibold text-espresso mb-1.5">
+                                        <span>${statusText}</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
+                                        <div class="h-full rounded-full transition-all duration-300 ease-out" style="width: ${percent}%; background-color: ${escapeHtml(item.color || '#C06C54')}"></div>
+                                    </div>
+                                    ${dateHtml}
+                                </div>
+                            ` : ''}
+
+                            ${isQueue ? `
+                                <div class="mt-2.5 flex items-center gap-2">
+                                    <span class="text-[11px] font-medium text-muted bg-cream px-2 py-0.5 rounded-full">${total} ${cfg.unitShort}</span>
+                                    <button type="button" onclick="moveItem('${item.id}', 'active')" class="ml-auto text-xs font-semibold text-terracotta hover:bg-terracotta-light/70 bg-terracotta-light/40 px-3 py-1.5 rounded-full transition-colors">
+                                        Start ${cfg.shelves.active.tab}
+                                    </button>
+                                </div>
+                                ${dateHtml}
+                            ` : ''}
+
+                            ${isDone ? `
+                                <div class="mt-2.5 flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-sage bg-sage-light px-2.5 py-0.5 rounded-full">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                        ${cfg.shelves.done.tab} · ${total} ${cfg.unitShort}
+                                    </span>
+                                    <button type="button" onclick="moveItem('${item.id}', 'active')" class="ml-auto text-[11px] font-semibold text-muted hover:text-espresso px-2 py-1 rounded-full transition-colors">
+                                        ${item.media === 'movie' ? 'Rewatch' : 'Restart'}
+                                    </button>
+                                </div>
+                                ${dateHtml}
+                            ` : ''}
+                            ${notesHtml}
+                        </div>
+                    </div>
+
+                    ${isActive ? `
+                        <!-- Inline Exact Progress Editor (no +10/+5 quick-increment buttons) -->
+                        <div class="px-4 pb-4 pt-3 bg-paper/70 border-t border-espresso/5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">Exact Progress</span>
+                                <div class="inline-flex bg-cream p-0.5 rounded-xl">
+                                    <button type="button" onclick="setItemMode('${item.id}', 'unit')" class="px-3 py-1 rounded-lg text-[11px] font-semibold transition-all ${mode === 'unit' ? 'bg-white text-espresso shadow-sm' : 'text-muted hover:text-espresso'}">${cfg.unitModeLabel.replace('By ', '')}</button>
+                                    <button type="button" onclick="setItemMode('${item.id}', 'percent')" class="px-3 py-1 rounded-lg text-[11px] font-semibold transition-all ${mode === 'percent' ? 'bg-white text-espresso shadow-sm' : 'text-muted hover:text-espresso'}">%</button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                ${mode === 'unit' ? `
+                                    <div class="relative flex-1">
+                                        <input type="number" id="input-prog-${item.id}" inputmode="decimal" min="0" max="${total}" step="any" value="${current}"
+                                            onkeydown="if(event.key==='Enter'){applyCustomProgress('${item.id}');}"
+                                            aria-label="Exact progress for ${escapeHtml(item.title)}"
+                                            class="w-full pl-3.5 pr-16 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+                                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted font-medium">/ ${total}</span>
+                                    </div>
+                                ` : `
+                                    <div class="relative flex-1">
+                                        <input type="number" id="input-prog-${item.id}" inputmode="decimal" min="0" max="100" step="1" value="${percent}"
+                                            onkeydown="if(event.key==='Enter'){applyCustomProgress('${item.id}');}"
+                                            aria-label="Exact percentage for ${escapeHtml(item.title)}"
+                                            class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm font-semibold text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+                                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-muted font-semibold">%</span>
+                                    </div>
+                                `}
+                                <button type="button" onclick="applyCustomProgress('${item.id}')" class="px-4 py-2.5 rounded-xl bg-espresso text-paper hover:bg-espresso/90 active:scale-95 text-xs font-semibold transition-all shadow-sm">
+                                    Save
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-1">
+                                <button type="button" onclick="moveItem('${item.id}', 'queue')" class="text-[11px] font-medium text-muted hover:text-espresso transition-colors">
+                                    Move to ${cfg.shelves.queue.tab}
+                                </button>
+                                <button type="button" onclick="moveItem('${item.id}', 'done')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-sage hover:text-sage-dark transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Mark ${cfg.shelves.done.tab}
+                                </button>
+                            </div>
+                        </div>
+                    ` : ''}
+                </article>
+            `;
+        }
+
+        function setItemMode(id, mode) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            item.mode = mode;
+            saveItems();
+            render();
+        }
+
+        function applyCustomProgress(id) {
+            const item = items.find(i => i.id === id);
+            const input = document.getElementById(`input-prog-${id}`);
+            if (!item || !input) return;
+
+            const total = Math.max(1, Number(item.total) || 1);
+            const val = parseFloat(input.value);
+            if (isNaN(val)) return;
+
+            if ((item.mode || 'unit') === 'unit') {
+                item.current = Math.max(0, Math.min(total, val));
+            } else {
+                const clampedPct = Math.max(0, Math.min(100, val));
+                item.current = Math.round(((clampedPct / 100) * total) * 10) / 10;
+            }
+
+            item.updatedAt = Date.now();
+            const finished = checkCompletion(item);
+            if (!finished) {
+                showToast(`Progress updated to ${getPercent(item)}%`, 'info');
+            }
+            saveItems();
+            render();
+        }
+
+        function checkCompletion(item) {
+            const total = Math.max(1, Number(item.total) || 1);
+            if (item.current >= total && item.shelf !== 'done') {
+                const today = getTodayStr();
+                item.current = total;
+                item.shelf = 'done';
+                if (!item.startDate) item.startDate = today;
+                if (!item.finishDate) item.finishDate = today;
+                showToast(`Completed "${item.title}"!`, 'celebrate');
+                return true;
+            }
+            return false;
+        }
+
+        function moveItem(id, targetShelf) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            const cfg = MEDIA_CONFIG[item.media] || MEDIA_CONFIG.book;
+            const total = Math.max(1, Number(item.total) || cfg.defaultTotal);
+            const today = getTodayStr();
+            const prevShelf = item.shelf;
+            item.shelf = targetShelf;
+            item.updatedAt = Date.now();
+
+            if (targetShelf === 'done') {
+                if (item.media === 'movie' && prevShelf === 'done') {
+                    item.rewatches = (Number(item.rewatches) || 0) + 1;
+                }
+                item.current = total;
+                if (!item.startDate) item.startDate = today;
+                if (!item.finishDate) item.finishDate = today;
+                showToast(`Marked "${item.title}" as ${cfg.shelves.done.tab}`, 'celebrate');
+            } else if (targetShelf === 'queue') {
+                item.current = 0;
+                showToast(`Moved to ${cfg.shelves.queue.tab}`, 'info');
+            } else if (targetShelf === 'active') {
+                if (item.media === 'movie' && prevShelf === 'done') {
+                    item.rewatches = (Number(item.rewatches) || 0) + 1;
+                    item.current = 0;
+                    item.finishDate = '';
+                } else if (item.current >= total) {
+                    item.current = 0;
+                }
+                if (!item.startDate) item.startDate = today;
+                showToast(`Started ${cfg.shelves.active.tab.toLowerCase()} "${item.title}"`, 'info');
+            }
+
+            saveItems();
+            render();
+        }
+
+        /* Modal Logic */
+        function populateShelfSelect(media, selectedShelf) {
+            const cfg = MEDIA_CONFIG[media] || MEDIA_CONFIG.book;
+            const select = document.getElementById('item-shelf');
+            select.innerHTML = `
+                <option value="active">${cfg.shelves.active.tab}</option>
+                <option value="queue">${cfg.shelves.queue.tab}</option>
+                <option value="done">${cfg.shelves.done.tab}</option>
+            `;
+            select.value = selectedShelf || 'active';
+        }
+
+        function setFormMedia(media) {
+            const prevMedia = document.getElementById('item-media').value || 'book';
+            const prevCfg = MEDIA_CONFIG[prevMedia] || MEDIA_CONFIG.book;
+            const cfg = MEDIA_CONFIG[media] || MEDIA_CONFIG.book;
+            const isEditing = Boolean(document.getElementById('item-id').value);
+            document.getElementById('item-media').value = media;
+
+            ['book', 'movie', 'game'].forEach(key => {
+                const btn = document.getElementById(`form-media-${key}`);
+                const active = key === media;
+                btn.className = 'py-2 px-2 rounded-xl text-xs font-semibold transition-all ' +
+                    (active ? 'bg-white text-espresso shadow-sm' : 'text-muted hover:text-espresso');
+            });
+
+            if (!isEditing) {
+                document.getElementById('modal-title').textContent = `Add ${cfg.singular}`;
+                const totalInput = document.getElementById('item-total');
+                const currentTotalVal = totalInput.value.trim();
+                if (!currentTotalVal || Number(currentTotalVal) === prevCfg.defaultTotal) {
+                    totalInput.value = String(cfg.defaultTotal);
+                    const shelf = document.getElementById('item-shelf').value || activeShelf;
+                    const mode = document.getElementById('item-mode').value || 'unit';
+                    if (shelf === 'done' && mode === 'unit') {
+                        document.getElementById('item-current-progress').value = String(cfg.defaultTotal);
+                    }
+                }
+            }
+
+            document.getElementById('item-creator-label').innerHTML = `${cfg.creatorLabel} <span class="text-terracotta">*</span>`;
+            document.getElementById('item-creator').placeholder = cfg.creatorPlaceholder;
+            document.getElementById('item-total-label').textContent = cfg.totalLabel;
+            document.getElementById('form-mode-unit').textContent = cfg.unitModeLabel;
+
+            document.getElementById('game-platform-wrapper').classList.toggle('hidden', media !== 'game');
+            document.getElementById('movie-rewatch-wrapper').classList.toggle('hidden', media !== 'movie');
+
+            const currentShelf = document.getElementById('item-shelf').value || activeShelf;
+            populateShelfSelect(media, currentShelf);
+            updateFormProgressUI();
+        }
+
+        function setFormMode(mode) {
+            document.getElementById('item-mode').value = mode;
+            const unitBtn = document.getElementById('form-mode-unit');
+            const pctBtn = document.getElementById('form-mode-percent');
+            const activeCls = ['bg-white', 'text-espresso', 'shadow-sm'];
+            const inactiveCls = ['text-muted', 'hover:text-espresso'];
+
+            if (mode === 'unit') {
+                unitBtn.classList.add(...activeCls);
+                unitBtn.classList.remove(...inactiveCls);
+                pctBtn.classList.remove(...activeCls);
+                pctBtn.classList.add(...inactiveCls);
+            } else {
+                pctBtn.classList.add(...activeCls);
+                pctBtn.classList.remove(...inactiveCls);
+                unitBtn.classList.remove(...activeCls);
+                unitBtn.classList.add(...inactiveCls);
+            }
+            updateFormProgressUI();
+        }
+
+        function updateFormProgressUI() {
+            const media = document.getElementById('item-media').value || 'book';
+            const cfg = MEDIA_CONFIG[media] || MEDIA_CONFIG.book;
+            const mode = document.getElementById('item-mode').value || 'unit';
+            const total = Math.max(1, parseFloat(document.getElementById('item-total').value) || cfg.defaultTotal);
+            const shelf = document.getElementById('item-shelf').value;
+
+            const label = document.getElementById('form-progress-label');
+            const hint = document.getElementById('form-progress-hint');
+            const input = document.getElementById('item-current-progress');
+            const suffix = document.getElementById('form-progress-suffix');
+
+            if (mode === 'unit') {
+                label.textContent = cfg.currentLabel;
+                hint.textContent = `Out of ${total} ${cfg.unitShort}`;
+                suffix.textContent = `/ ${total}`;
+                input.max = String(total);
+            } else {
+                label.textContent = 'Current Percentage';
+                hint.textContent = '0% to 100%';
+                suffix.textContent = '%';
+                input.max = '100';
+            }
+
+            const disabled = shelf !== 'active';
+            input.disabled = disabled;
+            input.classList.toggle('opacity-60', disabled);
+            input.classList.toggle('bg-cream/50', disabled);
+        }
+
+        function handleShelfChangeInModal() {
+            const isEditing = Boolean(document.getElementById('item-id').value);
+            const media = document.getElementById('item-media').value || 'book';
+            const cfg = MEDIA_CONFIG[media] || MEDIA_CONFIG.book;
+            const shelf = document.getElementById('item-shelf').value;
+            const startInput = document.getElementById('item-start-date');
+            const finishInput = document.getElementById('item-finish-date');
+            const progInput = document.getElementById('item-current-progress');
+            const today = getTodayStr();
+
+            if (!isEditing) {
+                if (shelf === 'active') {
+                    if (!startInput.value) startInput.value = today;
+                    finishInput.value = '';
+                } else if (shelf === 'done') {
+                    if (!startInput.value) startInput.value = today;
+                    if (!finishInput.value) finishInput.value = today;
+                } else {
+                    startInput.value = '';
+                    finishInput.value = '';
+                }
+            }
+
+            if (shelf === 'queue') {
+                progInput.value = '0';
+            } else if (shelf === 'done') {
+                const mode = document.getElementById('item-mode').value || 'unit';
+                const total = Math.max(1, parseFloat(document.getElementById('item-total').value) || cfg.defaultTotal);
+                progInput.value = mode === 'percent' ? '100' : String(total);
+            }
+            updateFormProgressUI();
+        }
+
+        function openAddModal() {
+            const cfg = MEDIA_CONFIG[activeMedia];
+            const today = getTodayStr();
+            document.getElementById('modal-title').textContent = `Add ${cfg.singular}`;
+            document.getElementById('item-id').value = '';
+            document.getElementById('item-title').value = '';
+            document.getElementById('item-creator').value = '';
+            document.getElementById('item-total').value = String(cfg.defaultTotal);
+            document.getElementById('item-platform').value = '';
+            document.getElementById('item-rewatches').value = '0';
+            document.getElementById('item-notes').value = '';
+            selectRating(0);
+            populateShelfSelect(activeMedia, activeShelf);
+            document.getElementById('item-start-date').value = (activeShelf === 'active' || activeShelf === 'done') ? today : '';
+            document.getElementById('item-finish-date').value = activeShelf === 'done' ? today : '';
+            document.getElementById('item-current-progress').value = activeShelf === 'done' ? String(cfg.defaultTotal) : '0';
+            setFormMode('unit');
+            setFormMedia(activeMedia);
+            selectColor(COVER_COLORS[Math.floor(Math.random() * COVER_COLORS.length)].hex);
+            document.getElementById('delete-item-btn').classList.add('hidden');
+            showModal('item-modal');
+        }
+
+        function openEditModal(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+            const cfg = MEDIA_CONFIG[item.media] || MEDIA_CONFIG.book;
+
+            document.getElementById('modal-title').textContent = `Edit ${cfg.singular}`;
+            document.getElementById('item-id').value = item.id;
+            document.getElementById('item-title').value = item.title;
+            document.getElementById('item-creator').value = item.creator;
+            document.getElementById('item-total').value = String(item.total || cfg.defaultTotal);
+            document.getElementById('item-platform').value = item.platform || '';
+            document.getElementById('item-rewatches').value = String(item.rewatches || 0);
+            document.getElementById('item-notes').value = item.notes || '';
+            selectRating(item.rating || 0);
+            populateShelfSelect(item.media, item.shelf);
+            document.getElementById('item-start-date').value = item.startDate || '';
+            document.getElementById('item-finish-date').value = item.finishDate || '';
+            const mode = item.mode === 'percent' ? 'percent' : 'unit';
+            document.getElementById('item-current-progress').value = mode === 'percent' ? String(getPercent(item)) : String(item.current || 0);
+            setFormMode(mode);
+            setFormMedia(item.media);
+            selectColor(item.color || '#C06C54');
+            document.getElementById('delete-item-btn').classList.remove('hidden');
+            showModal('item-modal');
+        }
+
+        function closeItemModal() {
+            hideModal('item-modal');
+        }
+
+        function handleSaveItem(event) {
+            event.preventDefault();
+            const id = document.getElementById('item-id').value;
+            const media = document.getElementById('item-media').value || 'book';
+            const cfg = MEDIA_CONFIG[media] || MEDIA_CONFIG.book;
+            const title = document.getElementById('item-title').value.trim();
+            const creator = document.getElementById('item-creator').value.trim();
+            const total = Math.max(1, parseFloat(document.getElementById('item-total').value) || cfg.defaultTotal);
+            const shelf = document.getElementById('item-shelf').value || 'active';
+            const platform = (document.getElementById('item-platform').value || '').trim();
+            const rewatches = Math.max(0, parseInt(document.getElementById('item-rewatches').value, 10) || 0);
+            const startDate = document.getElementById('item-start-date').value || '';
+            const finishDate = document.getElementById('item-finish-date').value || '';
+            const mode = document.getElementById('item-mode').value || 'unit';
+            const color = document.getElementById('item-color').value || '#C06C54';
+            const rating = Math.max(0, Math.min(5, parseInt(document.getElementById('item-rating').value, 10) || 0));
+            const notes = (document.getElementById('item-notes').value || '').trim();
+            const rawProg = parseFloat(document.getElementById('item-current-progress').value);
+
+            if (!title || !creator) return;
+
+            let resolvedCurrent = 0;
+            if (shelf === 'done') {
+                resolvedCurrent = total;
+            } else if (shelf === 'queue') {
+                resolvedCurrent = 0;
+            } else if (!isNaN(rawProg)) {
+                resolvedCurrent = mode === 'percent'
+                    ? Math.round(((Math.max(0, Math.min(100, rawProg)) / 100) * total) * 10) / 10
+                    : Math.max(0, Math.min(total, rawProg));
+            }
+
+            if (id) {
+                const item = items.find(i => i.id === id);
+                if (item) {
+                    Object.assign(item, {
+                        media, title, creator, total, shelf, platform, rewatches,
+                        startDate, finishDate, mode, color, rating, notes,
+                        current: resolvedCurrent,
+                        updatedAt: Date.now()
+                    });
+                    if (!checkCompletion(item)) showToast('Saved changes', 'info');
+                }
+            } else {
+                const newItem = {
+                    id: `${media}-${Date.now()}`,
+                    media, title, creator, total, shelf, platform, rewatches,
+                    startDate, finishDate, mode, color, rating, notes,
+                    current: resolvedCurrent,
+                    updatedAt: Date.now()
+                };
+                items.unshift(newItem);
+                activeMedia = media;
+                activeShelf = shelf;
+                if (!checkCompletion(newItem)) showToast(`Added "${title}"`, 'info');
+            }
+
+            saveItems();
+            closeItemModal();
+            render();
+        }
+
+        /* Delete & Reset Confirm Modal */
+        function requestDeleteCurrentItem() {
+            const id = document.getElementById('item-id').value;
+            if (!id) return;
+            pendingDeleteId = id;
+            confirmMode = 'delete';
+            document.getElementById('confirm-title').textContent = 'Remove this item?';
+            document.getElementById('confirm-desc').textContent = 'This will permanently remove it from your shelves.';
+            document.getElementById('confirm-action-btn').textContent = 'Delete';
+            showModal('confirm-modal');
+        }
+
+        function openResetModal() {
+            confirmMode = 'reset';
+            document.getElementById('confirm-title').textContent = 'Reset to sample data?';
+            document.getElementById('confirm-desc').textContent = 'This replaces your current library with starter Books, Movies, and Games.';
+            document.getElementById('confirm-action-btn').textContent = 'Reset';
+            showModal('confirm-modal');
+        }
+
+        function closeConfirmModal() {
+            pendingDeleteId = null;
+            pendingImportPayload = null;
+            hideModal('confirm-modal');
+        }
+
+        /* Monthly Goal Modal */
+        function openGoalModal() {
+            const cfg = MEDIA_CONFIG[activeMedia];
+            const monthName = getCurrentMonthName();
+            document.getElementById('goal-modal-title').textContent = `${monthName} ${cfg.singular} Goal`;
+            document.getElementById('goal-modal-subtitle').textContent = `Counts ${cfg.label.toLowerCase()} with a finish date in ${monthName}`;
+            document.getElementById('goal-target-label').textContent = `Target ${cfg.label} This Month`;
+            document.getElementById('goal-target-input').value = String(goals[activeMedia] ?? 0);
+            showModal('goal-modal');
+        }
+
+        function closeGoalModal() {
+            hideModal('goal-modal');
+        }
+
+        function handleSaveGoal(event) {
+            event.preventDefault();
+            const raw = parseInt(document.getElementById('goal-target-input').value, 10);
+            const target = isNaN(raw) ? 0 : Math.max(0, Math.min(200, raw));
+            const cfg = MEDIA_CONFIG[activeMedia];
+            goals[activeMedia] = target;
+            saveGoals();
+            closeGoalModal();
+            render();
+            showToast(
+                target > 0 ? `Set ${cfg.label.toLowerCase()} goal to ${target}/month` : `Paused ${cfg.label.toLowerCase()} monthly goal`,
+                'info'
+            );
+        }
+
+        function executeConfirmAction() {
+            if (confirmMode === 'delete' && pendingDeleteId) {
+                items = items.filter(i => i.id !== pendingDeleteId);
+                pendingDeleteId = null;
+                saveItems();
+                closeConfirmModal();
+                closeItemModal();
+                showToast('Item removed', 'info');
+                render();
+            } else if (confirmMode === 'reset') {
+                items = DEFAULT_ITEMS.map(item => ({ ...item, updatedAt: Date.now() }));
+                saveItems();
+                closeConfirmModal();
+                showToast('Restored sample library', 'info');
+                render();
+            } else if (confirmMode === 'import' && pendingImportPayload) {
+                items = pendingImportPayload.items;
+                if (pendingImportPayload.goals) {
+                    goals = pendingImportPayload.goals;
+                    saveGoals();
+                }
+                pendingImportPayload = null;
+                saveItems();
+                closeConfirmModal();
+                render();
+                showToast(`Imported ${items.length} items`, 'celebrate');
+            }
+        }
+
+        /* JSON Export / Import Backups */
+        function exportJsonBackup() {
+            try {
+                const payload = {
+                    app: 'Shelfie',
+                    version: 3,
+                    exportedAt: new Date().toISOString(),
+                    goals,
+                    items
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `shelfie-backup-${getTodayStr()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast('Backup exported as JSON', 'info');
+            } catch (e) {
+                showToast('Could not export backup', 'info');
+            }
+        }
+
+        function handleImportJson(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || ''));
+                    const imported = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+                    if (!imported) {
+                        showToast('Invalid backup file format', 'info');
+                        return;
+                    }
+                    const validItems = imported.filter(i => i && i.title && MEDIA_CONFIG[i.media]);
+                    if (validItems.length === 0) {
+                        showToast('No valid Shelfie items in file', 'info');
+                        return;
+                    }
+                    let importedGoals = null;
+                    if (parsed && !Array.isArray(parsed) && parsed.goals && typeof parsed.goals === 'object') {
+                        importedGoals = {
+                            book: Math.max(0, parseInt(parsed.goals.book, 10) || 0),
+                            movie: Math.max(0, parseInt(parsed.goals.movie, 10) || 0),
+                            game: Math.max(0, parseInt(parsed.goals.game, 10) || 0)
+                        };
+                    }
+                    pendingImportPayload = { items: validItems, goals: importedGoals };
+                    confirmMode = 'import';
+                    document.getElementById('confirm-title').textContent = `Import ${validItems.length} ${validItems.length === 1 ? 'item' : 'items'}?`;
+                    document.getElementById('confirm-desc').textContent = 'This replaces your current library with the selected backup file.';
+                    document.getElementById('confirm-action-btn').textContent = 'Import';
+                    showModal('confirm-modal');
+                } catch (e) {
+                    showToast('Could not read JSON file', 'info');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function showModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function hideModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const isCelebrate = type === 'celebrate';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold text-center transition-all duration-300 transform translate-y-[-8px] opacity-0 ${
+                isCelebrate ? 'bg-sage text-white' : 'bg-espresso text-paper'
+            }`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-[-8px]', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-8px]', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, isCelebrate ? 3000 : 2200);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
