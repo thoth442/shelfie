@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shelfie-offline-v2';
+const CACHE_NAME = 'shelfie-offline-v10';
 const APP_SHELL = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
